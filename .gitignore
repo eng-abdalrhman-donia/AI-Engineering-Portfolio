@@ -1,0 +1,58 @@
+# Python
+__pycache__/
+*.py[cod]
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+
+# Environments
+.venv/
+venv/
+env/
+.conda/
+*.env
+.env
+.env.local
+
+# Notebooks
+.ipynb_checkpoints/
+
+# Caches / tooling
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# OS
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Editors
+.vscode/
+.idea/
+
+# Data artifacts
+# Small assessment/sample data IS tracked on purpose.
+# Large or downloaded datasets are not.
+data/raw/
+data/external/
+*.parquet
+*.h5
+*.hdf5
+
+# Model artifacts
+models/
+*.pkl
+*.joblib
+*.pt
+*.pth
+*.keras
+
+# Secrets
+secrets.*
+credentials.*
+*.pem
+*.key
