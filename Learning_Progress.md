@@ -19,9 +19,15 @@ or watched.
 
 ## Current state
 
-**As of 2026-08-12:** No skills have been demonstrated yet. `AI-000` is assigned but not
-yet submitted. Every row below is intentionally `Unassessed` — filling these in from
-guesswork would defeat the purpose of the ledger.
+**As of 2026-08-14:** First implementation submitted and reviewed. Python is confirmed
+working — `Applied` for syntax and functions, `Practiced` for control flow, file handling
+and descriptive statistics. The open weakness is engineering discipline, not language
+knowledge: shipping unrun code, no tests, and requirement substitution. See the AI-001
+findings below.
+
+*(Superseded, kept for the record)* **As of 2026-08-12:** No skills have been demonstrated
+yet. `AI-000` is assigned but not yet submitted. Every row below is intentionally
+`Unassessed` — filling these in from guesswork would defeat the purpose of the ledger.
 
 **Self-reported level:** *"zero, I don't know anything"* — recorded 2026-08-12,
 **subsequently disproved by the floor check the same day.** Preserved here because the
@@ -73,6 +79,52 @@ under observation yet.
 
 `AI-001` is the first task designed to generate that evidence.
 
+### AI-001 findings — 2026-08-14
+
+Source: [`tasks/AI-001-statistics-tool/stats_tool.py`](tasks/AI-001-statistics-tool/stats_tool.py).
+Full review: [`tasks/AI-001-statistics-tool/REVIEW.md`](tasks/AI-001-statistics-tool/REVIEW.md).
+
+**This is the first production evidence in the file.** The statuses below move for the
+first time, and they move on execution results rather than on reading the code.
+
+**Verified by running the code, not by inspection:**
+
+| Check | Result |
+|---|---|
+| Median of `[1, 3, 2]` — odd | `2.0` correct |
+| Median of `[1, 2, 3, 4]` — even | `2.5` correct |
+| Median of `[10, 1, 3, 2]` — even **and unsorted** | `2.5` correct |
+| Median of `[7]` — single element | `7.0` correct |
+| Mean and sum of `[4, 8, 6]` | `6.0` and `18.0` correct |
+| Program run as submitted | **exit code 1**, uncaught `ValueError` |
+| Program run from another directory | **`FileNotFoundError`** — hardcoded relative path |
+
+**Diagnosis revised.** The intern can implement. Seven functions, correct decomposition,
+correct arithmetic on the case most likely to be silently wrong. Prior study did convert
+into ability; it had simply never been exercised.
+
+The remaining gap is **not knowledge of Python. It is engineering discipline around the
+code.** All four of today's failures share one shape:
+
+- the final version was never run before submission → `SUBMISSION.md` claims "all works"
+  about a program that exits 1
+- answers were never checked against known values → no tests, despite being an explicit
+  acceptance criterion
+- the requirement was not re-read → the stretch goal (file input) was delivered *instead
+  of* the base requirement (`input()`), not in addition to it
+- the time limit was ignored → 10 hours spent against a 3.5-hour budget, and the
+  20-minute stuck rule was never used
+
+This is a better problem to have than the one expected. Habits are faster to build than
+a language.
+
+**Authorship confidence: high.** The code carries the fingerprints of a person learning —
+parameters accepted and then immediately overwritten, a nested `int()`/`float()` attempt
+where one would do, a redundant `float()` around a division that already returns one.
+Generated code does not fail in these ways. `learning.py` independently corroborates it:
+Chapter 8 worked through with the intern's own examples and expected output annotated
+inline.
+
 **Verified environment** (checked directly, 2026-08-12):
 
 | Tool | Version | Note |
@@ -93,28 +145,29 @@ time is not spent twice.
 
 | Topic | Status | Evidence | Weaknesses | Next Action |
 |---|---|---|---|---|
-| Python syntax & data types | Unassessed | — | — | AI-000 |
-| Control flow | Unassessed | — | — | AI-000 |
-| Functions & scope | Unassessed | — | — | AI-000 |
-| Mutability & reference semantics | Unassessed | — | — | AI-000 |
-| Modules & imports | Unassessed | — | — | AI-000 |
-| Classes / OOP | Unassessed | — | — | AI-000 |
-| Exceptions & error handling | Unassessed | — | — | AI-000 |
-| File handling | Unassessed | — | — | AI-000 |
-| Virtual environments & packaging | Unassessed | — | — | AI-000 |
-| Command line usage | Unassessed | — | — | AI-000 |
-| Debugging | Unassessed | — | — | AI-000 |
+| Python syntax & data types | Applied | `stats_tool.py` — f-strings, list comprehension, `float()` conversion, correct `if __name__` guard | None found | Raise difficulty in AI-002 |
+| Control flow | Practiced | `stats_tool.py` — `for` accumulation loop, `if/else` on parity | Only simple forms used so far | Nested conditions, `while` loop |
+| Functions & scope | Applied | `stats_tool.py` — 7 functions, parameters, return values, one per statistic | Accepts parameters then overwrites them (`calculate_mean`, both median helpers). Suggests parameters are treated as declarations rather than as inputs | Fix in AI-001 rework, then re-check |
+| Mutability & reference semantics | Unassessed | — | Not exercised — `sorted()` used, never `.sort()` in place | Will surface with aliasing bugs |
+| Modules & imports | Introduced | `import math` present | Imported and never used. `if __name__ == "__main__"` used correctly, but reason for it not yet confirmed | Own module split, later |
+| Classes / OOP | Unassessed | — | — | Deferred |
+| Exceptions & error handling | Introduced | `try`/`except` used inside `handle_no_number_input`; `raise ValueError` used twice | **`raise` is being used as if it handled the error.** Nothing catches it, so the program exits 1 with a traceback. Core misunderstanding, not a slip | **AI-001 rework fix 1** |
+| File handling | Practiced | `read_input()` — `with open(...)`, `.read().splitlines()` | Hardcoded relative filename. `FileNotFoundError` from any other working directory | Flagged, deliberately not required in rework |
+| Virtual environments & packaging | Unassessed | — | — | Later |
+| Command line usage | Introduced | Program was run at some point during development | The **final** version was not run. Confirmed by the crash it shipped with | AI-001 rework — run before submitting |
+| Debugging | Introduced | Solved the even-length median case unaided after being stuck | Solved by searching for the method rather than by reasoning from a worked example. No use of `print()` tracing observed | AI-002 — a deliberate debugging task |
+| Testing | **Not Started** | None written, despite being acceptance criterion 7 | Confuses "features I built" with "checks I ran" — `SUBMISSION.md` §How I verified lists design decisions, not verifications | **AI-001 rework fix 3**, then AI-002 |
 
 ### Software Engineering
 
 | Topic | Status | Evidence | Weaknesses | Next Action |
 |---|---|---|---|---|
-| Git fundamentals | Unassessed | — | — | AI-000 |
-| GitHub workflow | Unassessed | — | — | AI-000 |
-| Repository organization | Unassessed | — | — | AI-000 |
-| Code organization | Unassessed | — | — | AI-000 |
-| Testing | Unassessed | — | — | AI-000 |
-| Documentation | Unassessed | — | — | AI-000 |
+| Git fundamentals | Unassessed | — | Nothing committed yet — AI-001 work is all untracked | Commit AI-001 after rework |
+| GitHub workflow | Unassessed | — | — | After first commits |
+| Repository organization | Practiced | Files placed in the correct task folder without prompting | `numbers.txt` was named `user_numbers.txt` — task specified the name | Minor |
+| Code organization | Applied | One function per statistic, `main()` separated from the maths, clean top-to-bottom read | Duplication between the two median helpers — both re-sort and recount | Noted, not required yet |
+| Documentation | Introduced | `SUBMISSION.md` completed; `learning.py` well annotated with expected output | **`SUBMISSION.md` is factually wrong** — "all works" describes a program that exits 1. Design decision stated without the required reason | **AI-001 rework fix 4** |
+| Requirement reading | **Weak** | Delivered the stretch goal (file input) *instead of* the base requirement (`input()`). `input()` never called | Substituted a more interesting requirement for the assigned one, silently | **AI-001 rework fix 2** |
 | Logging | Not Started | — | — | Deferred |
 | Reproducibility | Unassessed | — | — | AI-000 |
 
@@ -122,9 +175,9 @@ time is not spent twice.
 
 | Topic | Status | Evidence | Weaknesses | Next Action |
 |---|---|---|---|---|
-| Linear algebra | Unassessed | — | — | AI-000 |
-| Probability | Unassessed | — | — | AI-000 |
-| Statistics | Unassessed | — | — | AI-000 |
+| Linear algebra | Unassessed | — | — | Ask before planning the maths track |
+| Probability | Unassessed | — | — | Ask before planning the maths track |
+| Statistics | Practiced | `stats_tool.py` — mean, median, min, max, sum implemented by hand and verified correct, including the even-length median | Only descriptive statistics so far. No spread measures, no distributions | Variance and standard deviation, later |
 | Calculus | Unassessed | — | — | AI-000 |
 | Optimization concepts | Unassessed | — | — | Deferred |
 
@@ -198,7 +251,12 @@ they are marked resolved with a date and the evidence that resolved them.*
 
 | # | Gap | Detected | Priority | Status | Resolved by |
 |---|---|---|---|---|---|
-| 1 | **Implementation ability unmeasured.** Substantial theory absorbed, nothing built under observation. The largest open question in this file. | 2026-08-12, floor check | Critical | Open | `AI-001` in progress |
+| 1 | **Implementation ability unmeasured.** Substantial theory absorbed, nothing built under observation. The largest open question in this file. | 2026-08-12, floor check | Critical | **Resolved 2026-08-14** | `AI-001` — `stats_tool.py` runs, 7 functions, all six statistics verified correct by execution. He can implement. The finding is preserved because the *direction* of the error matters: ability was underestimated twice in a row, by the intern and then by the manager |
+| 7 | **Ships without running the final version.** Submitted a program that exits 1 while reporting "all works" in writing | 2026-08-14, AI-001 | **Critical** | Open | AI-001 rework. This is the single highest-value habit to fix and outranks every technical gap in this table |
+| 8 | Believes `raise` handles an error. It creates one — nothing catches it, so the program dies with a traceback | 2026-08-14, AI-001 `stats_tool.py:61,71` | High | Open | AI-001 rework fix 1 |
+| 9 | No concept of a test. Described features built when asked for checks run | 2026-08-14, AI-001 `SUBMISSION.md` | High | Open | AI-001 rework fix 3, then a dedicated testing task in AI-002 |
+| 10 | **Worked 10 hours against a 3.5-hour budget and never used the 20-minute stuck rule.** Sustainability risk — two prior abandonments are on record | 2026-08-14, AI-001 `SUBMISSION.md` | High | Open | Cause not yet known. Asked for the split between reading, building and being stuck before deciding the fix |
+| 11 | Substituted a more interesting requirement for the assigned one, without flagging it | 2026-08-14, AI-001 | Medium | Open | AI-001 rework fix 2 |
 | 2 | Theory-without-practice cycle has caused two abandonments (ML Specialization, data analysis course) | 2026-08-12, floor check Q-B | Critical | Mitigated by policy, not resolved | `CLAUDE.md` §112 — learn-then-implement ratio |
 | 3 | Mathematics background beyond secondary school unknown — floor check Q11 was not answered | 2026-08-12 | Medium | Open | Ask again before the maths track is planned |
 | 4 | Variable model is C/C++ flavoured ("pointer to memory") rather than Python's name-binding model | 2026-08-12, floor check Q2 | Low for now | Open | Address when aliasing or mutable-default bugs first appear |
@@ -219,3 +277,10 @@ Chronological record of status changes. Earlier findings are never overwritten.
 | 2026-08-12 | *(all)* | **Self-report disproved.** Level revised from "beginner" to "theory-heavy, implementation-absent" | Floor check submitted. Six of six checkable answers correct, including string concatenation; most of the DeepLearning.AI ML Specialization previously completed |
 | 2026-08-12 | *(all)* | Statuses held at `Unassessed` despite the above | Floor check measures recognition, not production. Per §59, only implementations move a status. |
 | 2026-08-12 | Gaps 1–6 | Six gaps opened | Derived from floor check evidence and the review in `tasks/AI-000-baseline-assessment/REVIEW.md` |
+| 2026-08-14 | *(Programming Foundations)* | **First statuses moved off `Unassessed`.** Python syntax → `Applied`; Functions → `Applied`; Control flow, File handling → `Practiced`; Exceptions, Modules, Debugging, Command line → `Introduced` | `AI-001` submitted. First production evidence in the file. Statuses set from execution results, not from reading the code |
+| 2026-08-14 | Statistics | `Unassessed` → `Practiced` | Mean, median, min, max, sum implemented by hand and verified correct on odd, even, even-unsorted and single-element inputs |
+| 2026-08-14 | Code organization | `Unassessed` → `Applied` | Clean decomposition into one function per statistic, unprompted |
+| 2026-08-14 | Testing | `Unassessed` → **`Not Started`** | A positive finding, not an absence of data. Tests were an explicit acceptance criterion and none were written |
+| 2026-08-14 | Gap 1 | **Resolved** | Implementation ability measured and confirmed real. The largest open question in the file is closed |
+| 2026-08-14 | Gaps 7–11 | Five gaps opened | All are engineering discipline rather than Python knowledge. Gap 7 — shipping unrun code — is the highest priority item in this file |
+| 2026-08-14 | *(overall)* | Diagnosis revised: **"theory-heavy, implementation-absent" → "can implement; lacks engineering discipline"** | `AI-001` review. The §111 finding that recognition overestimates and self-report underestimates held again — a third data point, now from production rather than recognition |

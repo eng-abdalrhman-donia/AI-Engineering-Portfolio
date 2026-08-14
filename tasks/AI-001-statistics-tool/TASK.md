@@ -8,8 +8,9 @@
 | **Priority** | High |
 | **Estimated time** | 3.5 hours |
 | **Difficulty** | Level 2 — Partly guided |
-| **Status** | IN PROGRESS |
+| **Status** | CHANGES REQUESTED |
 | **Assigned** | 2026-08-12 |
+| **Submitted** | 2026-08-14 |
 | **Skill area** | Python, functions, lists, edge cases |
 
 ---
@@ -145,8 +146,7 @@ Also write your day in
 - [ ] All six numbers are shown
 - [ ] You wrote the mean and median yourself. No library did it.
 - [ ] The even-length median is correct
-- [ ] No numbers typed → no crash
-- [ ] Bad input like `hello` → no crash
+- [ ] Bad input does not crash it — no numbers at all, and things like `hello`
 - [ ] Each statistic has its own function
 - [ ] At least 3 checks exist and pass
 - [ ] `SUBMISSION.md` is filled in, including what does **not** work
@@ -181,17 +181,28 @@ Also:
 
 ## If you get stuck
 
-Getting stuck is normal. It is not a problem. Send me:
+Getting stuck is normal. It is not a problem.
+
+**The 20 minute rule.** If you are stuck for 20 minutes and you are not moving forward,
+message me. Do not wait longer. Do not push through it alone.
+
+Being stuck and trying new ideas is good. That is how you learn. Being stuck and repeating
+the same thing is not. Twenty minutes is the line between them.
+
+When you message me, send:
 
 1. what you were trying to do
 2. what you wrote
 3. what happened instead
 4. what you already tried
 
-I will give you a small hint. Then a bigger hint. Then I will point you at the docs.
+I will ask you a question first — usually "what did you expect to happen?" That is not me
+stalling. Your answer tells me if the problem is a missing fact, a wrong idea about how
+Python works, or a typo. Those need three different answers from me.
 
-I will not give you the answer right away. But I will not leave you stuck either. If a
-hint does not help after about 20 minutes, tell me and we go further.
+Then: small hint → bigger hint → the docs → break it into pieces.
+
+I will not hand you the answer straight away. I will also not leave you stuck.
 
 ## What to send me when you finish
 
@@ -202,4 +213,8 @@ hint does not help after about 20 minutes, tell me and we go further.
 
 ## Review
 
-**Outcome:** *waiting for your work*
+**Outcome:** CHANGES REQUESTED — 2026-08-14 — [REVIEW.md](REVIEW.md)
+
+Maths correct, including the even-length median. Program crashes on the submitted input
+file, no tests written, and the base `input()` requirement was replaced by the stretch
+goal. Five fixes requested; roughly 90 minutes of work.

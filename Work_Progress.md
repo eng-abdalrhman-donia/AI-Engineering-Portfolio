@@ -15,7 +15,7 @@ evidence and the review recorded an `ACCEPTED` outcome.
 
 | ID | Title | Type | Priority | Status | Assigned | Due | Skill area |
 |---|---|---|---|---|---|---|---|
-| [AI-001](tasks/AI-001-statistics-tool/TASK.md) | Build a statistics tool in pure Python | Implementation | High | IN PROGRESS | 2026-08-12 | 2026-08-12 | Python implementation, functions, lists, edge cases |
+| [AI-001](tasks/AI-001-statistics-tool/TASK.md) | Build a statistics tool in pure Python | Implementation | High | CHANGES REQUESTED | 2026-08-12 | 2026-08-12 | Python implementation, functions, lists, edge cases |
 
 ### AI-001 — detail
 
@@ -26,9 +26,22 @@ evidence and the review recorded an `ACCEPTED` outcome.
 - **Acceptance criteria:** See the task file. Runs; six statistics correct; mean and
   median hand-written; even-length median handled; empty and non-numeric input survive;
   one function per statistic; three verification checks; every line explainable.
-- **Review result:** *pending submission*
-- **Notes:** Difficulty deliberately uncertain. Finishing in 40 minutes and getting stuck
-  for 2 hours are both successful outcomes — the only failure available is not finding out.
+- **Submitted:** 2026-08-14. `stats_tool.py`, `learning.py`, `user_numbers.txt`,
+  `SUBMISSION.md`.
+- **Review result:** **CHANGES REQUESTED** — [REVIEW.md](tasks/AI-001-statistics-tool/REVIEW.md).
+  Five of nine criteria pass, three fail, one open pending the explain-your-code answers.
+- **Verified by execution, not by reading:** all six statistics return correct values.
+  Median verified on odd, even, even-unsorted and single-element inputs. The objective is
+  met — implementation ability is now measured and it is real.
+- **Failures, all engineering rather than Python:** the submitted program exits 1 with an
+  uncaught `ValueError` because `user_numbers.txt` contains `hello`; `SUBMISSION.md`
+  claims "all works"; no tests exist; the base `input()` requirement was silently replaced
+  by the stretch file-reading goal.
+- **The finding that matters:** the final version was never run before submission. This is
+  the single most consequential habit gap found so far and is now the primary target of
+  the rework.
+- **Notes:** Difficulty was deliberately uncertain. It landed correctly — hard enough to
+  produce real failures, not so hard that nothing was produced.
 
 ---
 
@@ -92,10 +105,17 @@ establishes which prerequisites are actually in place.*
 
 ## Next planned step
 
-Review `AI-001` → this is the first implementation evidence in the file, so it determines
-the difficulty of everything that follows → then commit real phases to
-`roadmap/ROADMAP.md`.
+`AI-001` rework — five fixes, roughly 90 minutes. Then `AI-002`.
 
-The roadmap stays provisional until something has been built. Today already demonstrated
-why: the plan was rewritten twice on non-implementation evidence, and both times the
-evidence was misleading.
+The first implementation evidence is now in the file and it changes the plan. Python
+capability is confirmed, so `AI-002` does not need to re-teach syntax. What it must teach
+is the layer that failed today: running your own code before shipping it, writing checks,
+and reading the requirement you were actually given. `AI-002` will be built around
+testing and input handling rather than around new language features.
+
+`roadmap/ROADMAP.md` can now be committed to real phases — the prerequisite question that
+was blocking it is answered.
+
+The roadmap stayed provisional until something had been built, and that was correct. The
+plan was rewritten twice on non-implementation evidence and both times the evidence was
+misleading. The third read, from a submitted program, was the first reliable one.
