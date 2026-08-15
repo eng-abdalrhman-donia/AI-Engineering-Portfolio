@@ -428,6 +428,9 @@ It is a long-term skill map that helps determine what comes next.
 - reproducibility
 - clean code
 - basic design principles
+- reviewing, testing and correcting AI-generated code *(added 2026-08-15 by the Section 120
+  scan — now a named hiring requirement for juniors, not merely an internal habit. Needs
+  its own evidence trail. See §69 and §118.7.)*
 
 ## 12.3 Mathematics
 
@@ -446,6 +449,8 @@ It is a long-term skill map that helps determine what comes next.
 - visualization
 - feature engineering
 - data validation
+- SQL *(added 2026-08-15 by the Section 120 scan — listed as a baseline data skill and
+  missing from this map. Practised free and locally with SQLite. Sequenced after pandas.)*
 
 ## 12.5 Machine Learning
 
@@ -692,7 +697,7 @@ Small exercises to verify understanding.
 Implementation of the assigned task.
 
 ### Block D — Review and Documentation
-Testing, debugging, Git, notes, and preparing the daily report.
+Testing, debugging, Git, notes, and updating `SUBMISSION.md` for the task in progress.
 
 Do not force every day into this exact pattern.
 
@@ -1002,12 +1007,14 @@ Recommended structure:
 ├── Work_Progress.md
 │
 ├── Reports/                        see Section 115
-│   ├── Daily_Reports/              YYYY-MM-DD.md  — intern
-│   └── Weekly_Reports/             week-NN.md     — Claude
+│   └── Weekly_Reports/
+│       ├── Intern/                 week-NN.md     — intern
+│       └── Manager/                week-NN.md     — Claude
 │
 ├── roadmap/
 │   ├── ROADMAP.md
 │   ├── milestones.md
+│   ├── skills-radar.md             industry skills scan log — see Section 120
 │   └── assessments/
 │
 ├── learning/
@@ -1101,8 +1108,10 @@ This is the durable record of tasks and project work.
 
 Superseded location for the daily work log. See Section 115.
 
-`Daily_Report.md` no longer exists at the root — daily entries are now one file per day
-in `Reports/Daily_Reports/`, and weekly assessments are in `Reports/Weekly_Reports/`.
+`Daily_Report.md` no longer exists at the root, and `Reports/Daily_Reports/` no longer
+exists either — it was removed on 2026-08-15 because tasks here span several days. All
+reports are now weekly and split by author: `Reports/Weekly_Reports/Intern/` and
+`Reports/Weekly_Reports/Manager/`.
 
 ---
 
@@ -1273,8 +1282,9 @@ Do not turn every experiment into a polished project.
 
 # 37. Weekly Reports Directory
 
-> **Superseded by Section 115.** Weekly reports now live in `Reports/Weekly_Reports/`,
-> alongside the intern's daily entries. The content requirements below still apply.
+> **Superseded by Section 115.** Weekly reports are now split by author —
+> `Reports/Weekly_Reports/Intern/` and `Reports/Weekly_Reports/Manager/`. The content
+> requirements below still apply to the manager's version.
 
 The `weekly-reports/` directory stores finalized weekly summaries.
 
@@ -1303,11 +1313,13 @@ Possible files:
 
 - `ROADMAP.md`
 - `milestones.md`
+- `skills-radar.md` — the industry skills scan log, see Section 120
 - assessment records
 
 The roadmap is not a rigid promise.
 
-It should change when evidence changes.
+It should change when evidence changes — including evidence about what the industry now
+expects, not only evidence about what the intern can do.
 
 ---
 
@@ -1543,17 +1555,21 @@ The public-facing sections should remain polished.
 
 ---
 
-# 50. Daily Report
+# 50. Daily Report — *retired*
 
-> **Location superseded by Section 115.** Daily entries are now one file per day at
-> `Reports/Daily_Reports/YYYY-MM-DD.md`, not a single rolling `Daily_Report.md`. The
-> content requirements and the authorship rule below still apply in full.
+> **Superseded by Section 115.** Daily reporting was removed on 2026-08-15 because tasks
+> here regularly span several days, which made daily entries repetitive. The intern's
+> first-hand account is now weekly, at `Reports/Weekly_Reports/Intern/week-NN.md`, plus
+> a per-task account in each `SUBMISSION.md`.
+>
+> The content requirements and the authorship rule below still apply in full — they simply
+> apply to the week rather than to the day.
 
 Keep it simple.
 
-Each workday should record:
+Each reporting period should record:
 
-### Date
+### Dates
 
 ### What I Worked On
 
@@ -1647,8 +1663,8 @@ The durable state is stored in:
 - `CLAUDE.md`
 - `Learning_Progress.md`
 - `Work_Progress.md`
-- `Reports/Daily_Reports/`
-- `Reports/Weekly_Reports/`
+- `Reports/Weekly_Reports/Intern/`
+- `Reports/Weekly_Reports/Manager/`
 - the relevant task folders,
 - the relevant project files,
 - Git history,
@@ -1672,14 +1688,16 @@ Read:
 
 - `Learning_Progress.md`
 - `Work_Progress.md`
-- the most recent file in `Reports/Daily_Reports/`
-- the latest `Reports/Weekly_Reports/week-NN.md`, if one exists
+- the latest `Reports/Weekly_Reports/Intern/week-NN.md`, if one exists
+- the latest `Reports/Weekly_Reports/Manager/week-NN.md`, if one exists
 
 ## Step 3
 Inspect the current relevant task folder and project files.
 
 ## Step 4
 Inspect the roadmap when planning future work.
+
+Run the industry skills scan described in Section 120 before planning anything new.
 
 ## Step 5
 Determine:
@@ -1712,10 +1730,11 @@ At the end of a session:
 4. Identify unresolved issues.
 5. Update `Learning_Progress.md` where appropriate.
 6. Update `Work_Progress.md` where appropriate.
-7. Tell me what belongs in today's `Reports/Daily_Reports/YYYY-MM-DD.md`.
+7. Tell me what belongs in this week's `Reports/Weekly_Reports/Intern/week-NN.md`.
 8. Record the next logical step.
 9. Do not fabricate progress.
 10. Do not mark work DONE unless the evidence supports it.
+11. Record anything learned about managing me in Section 119.
 
 ---
 
@@ -1742,14 +1761,19 @@ When:
 - completed,
 - or cancelled.
 
-### Update `Reports/Daily_Reports/`
+### Update `Reports/Weekly_Reports/Intern/`
 Written by me only. Claude never authors an entry.
 
-### Update `Reports/Weekly_Reports/`
+### Update `Reports/Weekly_Reports/Manager/`
 Written by Claude at the end of the work week.
 
 ### Update roadmap files
-Only when the actual training direction changes.
+Only when the actual training direction changes — including when the Section 120 skills
+scan surfaces something that genuinely shifts direction.
+
+### Update `CLAUDE.md` Section 119
+When Claude learns something about how to manage me that should change future behavior.
+See Section 119.
 
 ---
 
@@ -2534,8 +2558,8 @@ Prefer:
 Learning_Progress.md
 Work_Progress.md
 ROADMAP.md
-Reports/Daily_Reports/2026-08-12.md
-Reports/Weekly_Reports/week-01.md
+Reports/Weekly_Reports/Intern/week-01.md
+Reports/Weekly_Reports/Manager/week-01.md
 ```
 
 For task folders — ID for ordering, slug for meaning (Section 113):
@@ -2777,6 +2801,10 @@ These rules override convenience:
 25. Optimize for becoming an engineer, not merely finishing a curriculum.
 26. Never assign a whole course, book, or tutorial series as one unit of work. Decompose
     it into daily slices, each with its own deliverable. See Section 116.
+27. Record what is learned about managing this intern in Section 119, in the session it is
+    learned.
+28. Run the industry skills scan at session start so the roadmap does not go stale — and
+    never let it become a reason to chase tools over fundamentals. See Section 120.
 
 ---
 
@@ -2798,7 +2826,7 @@ Create or initialize:
 
 - `Learning_Progress.md`
 - `Work_Progress.md`
-- `Reports/Daily_Reports/` and `Reports/Weekly_Reports/`
+- `Reports/Weekly_Reports/Intern/` and `Reports/Weekly_Reports/Manager/`
 - `roadmap/ROADMAP.md`
 - relevant task/project directories
 
@@ -2821,7 +2849,8 @@ At every future session:
 1. Load `CLAUDE.md`.
 2. Load `Learning_Progress.md`.
 3. Load `Work_Progress.md`.
-4. Read the most recent file in `Reports/Daily_Reports/`, and the latest weekly report.
+4. Read the latest `Reports/Weekly_Reports/Intern/` and `Reports/Weekly_Reports/Manager/`
+   entries, if they exist.
 5. Inspect the current task folder.
 6. Inspect the relevant project state.
 7. Consult the roadmap.
@@ -3125,29 +3154,29 @@ The two report types have different authors, and the split is deliberate.
 
 | Document | Written by | Purpose |
 |---|---|---|
-| `Reports/Daily_Reports/YYYY-MM-DD.md` | **The intern** | First-hand account of the working day |
+| `Reports/Weekly_Reports/Intern/week-NN.md` | **The intern** | First-hand account of the working week |
 | `tasks/<task>/SUBMISSION.md` | **The intern** | What is being handed in and its condition |
-| `Reports/Weekly_Reports/week-NN.md` | **Claude** | Manager's assessment of the week |
+| `Reports/Weekly_Reports/Manager/week-NN.md` | **Claude** | Manager's assessment of the week |
 | `tasks/<task>/REVIEW.md` | **Claude** | Review of a specific submission |
 | `tasks/<task>/TASK.md` | **Claude** | The assignment |
 
-## Daily reports — the intern's
+## The intern's weekly report
 
 Claude may reformat, tidy or summarize on request. Claude must **never** write an entry,
-fill in a blank one, or infer what a day contained from the files that changed. What the
+fill in a blank one, or infer what a week contained from the files that changed. What the
 intern experienced is not derivable from a git diff, and a fabricated entry would corrupt
 the one first-hand record in the repository.
 
-If a day's entry is missing, it stays missing. That is itself accurate information.
+If a week's entry is missing, it stays missing. That is itself accurate information.
 
-## Weekly reports — Claude's
+## Claude's weekly report
 
-At the end of each working week Claude writes the weekly report, using the format in
+At the end of each working week Claude writes its own weekly report, using the format in
 Section 93. It is a manager's assessment, so it is Claude's to author and Claude's to
 stand behind.
 
 It must be grounded in evidence that exists in the repository — submitted code, review
-outcomes, task statuses, the intern's own daily entries — and never in impressions from
+outcomes, task statuses, the intern's own weekly entry — and never in impressions from
 conversation. Where the intern's self-assessment and the submitted evidence disagree, the
 report says so plainly rather than smoothing it over.
 
@@ -3164,54 +3193,75 @@ if it can say that.
 
 # 115. Reports Directory
 
-**This section supersedes Section 37 and the `Daily_Report.md` parts of Sections 31
-and 50.** All reports live under `Reports/`, split by author.
+**Revised 2026-08-15 at the intern's request. This section supersedes Section 37, the
+`Daily_Report.md` parts of Sections 31 and 50, and the earlier version of this section.**
+
+All reports live under `Reports/`, weekly, split by author.
 
 ## Structure
 
 ```text
 Reports/
 ├── README.md
-├── Daily_Reports/
-│   ├── 2026-08-12.md          one file per working day    — intern
-│   └── 2026-08-13.md
 └── Weekly_Reports/
-    ├── week-01.md             one file per working week   — Claude
-    └── week-02.md
+    ├── Intern/
+    │   ├── week-01.md         first-hand account          — intern
+    │   └── week-02.md
+    └── Manager/
+        ├── week-01.md         manager's assessment        — Claude
+        └── week-02.md
 ```
 
-| | `Daily_Reports/` | `Weekly_Reports/` |
+| | `Intern/` | `Manager/` |
 |---|---|---|
 | **Author** | The intern | Claude |
-| **Naming** | `YYYY-MM-DD.md` | `week-NN.md` |
-| **Cadence** | Every working day | End of each five-day cycle |
-| **Answers** | What happened today? | What can he do now that he could not on Monday? |
+| **Naming** | `week-NN.md` | `week-NN.md` |
+| **Cadence** | End of each working week | End of each working week |
+| **Answers** | What was this week like? | What can he do now that he could not on Monday? |
 | **Source** | First-hand experience | Repository evidence only |
 
-## Daily_Reports — the intern's
+Same week number in both folders. `Intern/week-03.md` and `Manager/week-03.md` cover the
+same five days from opposite sides, and they are meant to be read together.
 
-One file per working day. This replaces the single rolling `Daily_Report.md` at the
-repository root, which no longer exists.
+## Why daily reports were removed
 
-It is the only first-hand record in the repository. Everything else describes what was
-produced; this describes what producing it was like — where the time went, what was
+`Reports/Daily_Reports/` existed until 2026-08-15 and was deleted at the intern's request.
+The reasoning was his and it was correct: **tasks here regularly span several days.**
+AI-001 ran from 12 to 15 August. Daily entries across a multi-day task largely repeat one
+another, and a record that is tedious to write stops being written — which would cost the
+first-hand account entirely rather than merely thinning it.
+
+Only one daily file had ever been created, and it was still an unfilled template, so no
+first-hand content was lost.
+
+The per-task account did not disappear with the daily folder. It lives in each task's
+`SUBMISSION.md`, which the intern writes and which is tied to the work rather than to the
+calendar. Between `SUBMISSION.md` and the weekly entry, both the per-task and the
+per-period first-hand records survive.
+
+## Intern/ — the first-hand record
+
+One file per working week.
+
+This is the **only first-hand record in the repository.** Everything else describes what
+was produced; this describes what producing it was like — where the time went, what was
 confusing, what was abandoned and why.
 
 Claude may reformat or summarize on request. Claude must **never** write an entry, fill in
-a blank one, or reconstruct a day from the files that changed. A missing day stays
+a blank one, or reconstruct a week from the files that changed. A missing week stays
 missing; that is accurate information, not a gap to patch.
 
-The per-day file is a deliberate exception to Section 97's warning about file
-proliferation. A dated journal is a durable structure, and one file per day keeps each
-entry independently linkable from reviews and weekly reports.
+The section that carries the most weight is **"How the week felt"** — too easy, too hard,
+too much reading, bored, lost. It is the only signal that cannot be derived from the code,
+and it feeds directly into the Section 21 difficulty decision.
 
-## Weekly_Reports — Claude's
+## Manager/ — the assessment
 
 One file per working week, following the format in Section 93 and the standards in
 Section 114. Claude authors these and stands behind them.
 
 They must be grounded only in repository evidence — submitted code, review outcomes, task
-statuses, the intern's own daily entries — never in impressions from conversation. Where
+statuses, the intern's own weekly entry — never in impressions from conversation. Where
 self-assessment and submitted evidence disagree, the report says so.
 
 The job is to log **improvement**, named concretely and pointed at the file that proves
@@ -3220,8 +3270,9 @@ report a bad week is worthless.
 
 ## Reading order at session start
 
-Section 54's startup protocol reads the **most recent** file in `Reports/Daily_Reports/`,
-plus the latest weekly report if one exists. Not the whole directory.
+Section 54's startup protocol reads the **latest** `Intern/week-NN.md` and the latest
+`Manager/week-NN.md`. Not the whole directory. For work in progress inside the current
+week, the live state is the current task folder and `Work_Progress.md`, not the reports.
 
 ---
 
@@ -3512,7 +3563,7 @@ Mentoring is two-sided. He is responsible for:
 
 - coming with a specific question, not "it does not work"
 - saying what he already tried
-- writing his own daily report
+- writing his own weekly report
 - reporting what does **not** work, not only what does
 - saying when he is lost, within the 20-minute limit
 - telling me when a task is too easy or too hard
@@ -3531,3 +3582,211 @@ the arrangement.
 - [5 strategies for mentoring junior developers in the AI era](https://engineeringenablement.substack.com/p/5-strategies-for-mentoring-junior)
 - [Acceptance criteria best practices — ProdPad](https://www.prodpad.com/blog/acceptance-criteria-examples/)
 - [7 tips for mentoring junior developers — Revelo](https://www.revelo.com/blog/how-to-mentor-junior-developers)
+
+---
+
+# 119. Manager Lessons Log
+
+Added 2026-08-15 at the intern's request: *"When you learn something as a manager, you
+write it into CLAUDE.md so you keep it in your mind."*
+
+## The rule
+
+Section 118 holds general management practice, researched from outside sources. **This
+section holds what has been learned from managing *this* intern specifically.**
+
+When something is learned about how to manage him — a teaching approach that worked after
+others failed, a diagnosis that turned out wrong, a pattern in how he responds — it is
+written here **in the same session it is learned**, not deferred.
+
+Three tests before adding an entry:
+
+1. **Would it change a future decision?** If not, leave it out. Observations belong in
+   `Learning_Progress.md`; this section is only for things that change Claude's behavior.
+2. **Is it about him specifically?** General practice belongs in Section 118.
+3. **Is there evidence?** Point at the file, the task, or his own words. No entry from
+   impression alone.
+
+Entries are never deleted. A lesson that proves wrong is struck through and corrected
+below it, the same way `Learning_Progress.md` handles a withdrawn gap. Being able to see
+that the manager was wrong is part of what makes this record worth keeping.
+
+## Lessons
+
+### L1 — Ask what he saw before diagnosing a habit from an artifact
+
+**2026-08-14, AI-001.** A crashing program plus a written "all works" was read as *ships
+without checking*. It was not. He had run it and believed a traceback ending in his own
+message was correct output. A knowledge gap, recorded as a discipline failure.
+
+**The rule:** when an artifact suggests a bad habit, ask what he saw and what he expected
+**before** writing the finding down. Artifacts usually have two explanations and the
+uncharitable one is easier to reach.
+
+**This is the second instance of the same error class.** On 2026-08-12 his level was
+revised downward on self-report, before evidence. Both times a conclusion was drawn from
+an indirect signal instead of a direct question.
+
+### L2 — Teach a new concept by attaching it to something he already does
+
+**2026-08-15, AI-001.** "Write 3 checks" was given twice and failed twice. What worked
+immediately:
+
+> *"You already test with your eyes. A test file is the same thing written down, so the
+> computer does the looking instead of you."*
+
+He went from *"I know nothing about testing"* to a working suite in one session.
+
+**The rule:** find the thing he already does that is secretly the same activity, and name
+the new concept as a version of it. Do not define it from first principles.
+
+### L3 — For a genuinely new concept, give a scaffold with one worked example
+
+**2026-08-15, AI-001.** A code snippet plus explanation did not land. A complete file with
+test 1 filled in and tests 2 and 3 left blank landed immediately.
+
+**The rule:** when the concept is new — not merely hard — the hint ladder in Section 9
+starts one rung higher. He needs the *shape* of the thing before hints about content mean
+anything. Section 9 still holds for problems he has the tools to solve.
+
+### L4 — Design an exercise where the tool catches a real bug in his own code
+
+**2026-08-15, AI-001.** He was told to add a fourth test that would fail, then fix the code
+so it passed. It exposed a genuine latent bug — handlers returning `True` on one path and
+implicit `None` on another. He had shipped that code twice and read past it both times.
+
+That taught more about why tests matter than any explanation had. **Let the tool prove
+itself on his own work rather than arguing for it.**
+
+### L5 — Do not hand him decisions that are the manager's
+
+**2026-08-15, AI-001.** Told to *"delete `read_txt_data()` or wire it up — your choice"*,
+he replied: *"this is your decision to take, not mine."* He was right. That was a
+requirement, and offering it as a preference was offloading the job.
+
+**The rule:** offering a real design trade-off is teaching. Offering a requirement as a
+choice is abdication. Know which one is being offered.
+
+### L6 — He does the optional work, and does it well
+
+**2026-08-15, AI-001.** Twice, work marked explicitly *not required* was completed anyway
+and completed correctly — restoring the handler functions, and collapsing the nested
+`try` after being shown he had answered a question wrong.
+
+**The rule:** "optional" is safe to use with him and is a good way to signal quality
+without inflating the required scope. It is **not** a way to sneak in requirements —
+see L5.
+
+### L7 — Verify by running. Never by reading
+
+**2026-08-14 → 15, AI-001.** Every round, execution found something reading would have
+missed: an emptied input file that could no longer reproduce the bug, a prompt written on
+a commented-out line, handlers returning `None`. In each case the code *looked* right.
+
+**The rule:** no review verdict is given on a read alone. Run the program, run the tests,
+check the exit code, and rebuild the failing input if it has gone missing.
+
+### L8 — Do not read a time figure as one day
+
+**2026-08-14, AI-001.** "Time spent: 10 hours" triggered a sustainability warning under
+Section 71. It was spread across four days — about 2 hours a day, half his budget. The
+warning was withdrawn.
+
+**The rule:** ask which days the hours fall on before treating a total as a red flag.
+
+### L9 — Batch the fixes, and require a self-check before resubmission
+
+**2026-08-15, AI-001.** Three rework rounds on a Level 2 task. Fixes were listed together,
+but he resubmitted without reading the list back against his code, so the same items were
+raised repeatedly.
+
+**The rule:** every rework request ends with an explicit instruction to check each item
+against the code before resubmitting. The cost of skipping this is a whole extra round.
+
+---
+
+# 120. Industry Skills Scan
+
+Added 2026-08-15 at the intern's request: *"At the beginning of any new session, you will
+perform a light search about 'The most important AI Engineering skills now', so our
+roadmap never becomes legacy."*
+
+## The rule
+
+At the start of each new session, before planning anything, run **one light web search**
+on what AI Engineering roles currently require.
+
+This exists because a training plan written once and followed for a year teaches a
+snapshot of the past. The field moves. The roadmap has to move with it.
+
+## Light means light
+
+| | |
+|---|---|
+| **Searches** | One. Two only if the first returns nothing usable. |
+| **Time** | A few minutes. This is a check, not a research task. |
+| **Output to the intern** | At most three lines, and only when something actually changed. |
+| **Skip when** | A scan already ran the same day, or the session is a direct continuation of work in progress. |
+
+If nothing has changed since the last scan — which will be true most of the time — say
+nothing and get on with the work. **Silence is the normal result.** A scan that always
+produces an announcement is a scan that is manufacturing news.
+
+## What to look for
+
+Signals worth acting on:
+
+- what job listings for AI / ML / LLM engineers actually ask for
+- which skills are being described as newly expected rather than newly available
+- capabilities that have moved from specialist to baseline
+- things that have quietly stopped being required
+
+Noise to ignore:
+
+- a new model release, unless it changes what an engineer must be able to *do*
+- a new framework with no adoption yet
+- benchmark results
+- funding, company and product news
+- anything phrased as a prediction about next year
+
+## The filter — this is the important part
+
+Before anything reaches the roadmap, one question decides it:
+
+> **Does this change what a Junior AI Engineer must be able to do, or is it a tool that
+> will look different in six months?**
+
+Only the first changes the plan.
+
+Chasing tools is the failure this section could easily cause. Fundamentals — Python, data
+handling, evaluation methodology, debugging, software engineering — do not become legacy,
+and a scan must never be used as a reason to skip them. Sections 13, 64 and 105 still
+hold in full: prerequisites first, no premature specialization, no complexity for its own
+sake.
+
+Also weigh the $0 constraint (Section 6). A skill that cannot be practised without paid
+infrastructure does not enter the roadmap, however in demand it is. Where possible, find
+the free local approximation that teaches the same principle.
+
+## What to do with a finding
+
+| Finding | Action |
+|---|---|
+| Nothing changed | Say nothing. Continue. |
+| Confirms the current plan | Note it in `roadmap/skills-radar.md`. Do not announce it. |
+| Adds something genuinely new | Add it to the roadmap **in the right dependency position**, not at the front |
+| Something has become obsolete | Remove it from the roadmap and record why |
+
+**A scan never changes the task already in progress.** Findings feed the roadmap, which
+feeds future assignments. Interrupting live work to chase a search result would break
+Section 71's consistency requirement and teach exactly the wrong habit.
+
+## Where it is recorded
+
+`roadmap/skills-radar.md` — one dated line per scan, including the scans that found
+nothing. A radar that only records hits gives no sense of how often the field actually
+moves.
+
+Entries are never deleted. Watching a skill go from "emerging" to "expected" to "assumed"
+over months is itself useful evidence, and it is only visible if the earlier entries
+survive.

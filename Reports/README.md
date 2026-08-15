@@ -1,71 +1,66 @@
 # Reports
 
-Two kinds of record, two different authors. The split is deliberate.
+Two accounts of the same week, written by two different people. The split is deliberate.
 
 ```text
 Reports/
-├── Daily_Reports/     YYYY-MM-DD.md    written by the intern
-└── Weekly_Reports/    week-NN.md       written by Claude
+└── Weekly_Reports/
+    ├── Intern/     week-NN.md    written by the intern
+    └── Manager/    week-NN.md    written by Claude
 ```
 
-| | Daily | Weekly |
+| | `Intern/` | `Manager/` |
 |---|---|---|
 | **Author** | The intern | Claude |
-| **One file per** | Working day | Working week |
-| **Answers** | What happened today? | What can he do now that he couldn't on Monday? |
+| **Answers** | What was this week like? | What can he do now that he could not on Monday? |
 | **Source** | First-hand experience | Repository evidence only |
+| **Cadence** | End of each working week | End of each working week |
 
-## Daily_Reports — the intern's
+Same week number, same filename, two folders. `Intern/week-03.md` and
+`Manager/week-03.md` describe the same five days from opposite sides, and reading them
+together is the point.
 
-One file per working day, named `YYYY-MM-DD.md`.
+## Why weekly and not daily
 
-This is the only first-hand record in the repository. Everything else — code, reviews,
-progress tables — describes what was produced. This describes what it was like to produce
-it: where the time actually went, what was confusing, what was abandoned.
+This repository used to keep one file per working day in `Reports/Daily_Reports/`. That
+was removed on 2026-08-15 at the intern's request, and the reasoning was sound: **tasks
+here regularly span several days.** AI-001 ran from 12 to 15 August. Daily entries across
+a multi-day task mostly repeat each other, and a record that is tedious to write stops
+being written.
 
-Claude may reformat or summarize on request, but never writes an entry and never fills in
-a blank one. What a day contained cannot be reconstructed from a git diff, and a
-fabricated entry would corrupt the one honest record here.
+The per-task first-hand account did not disappear with it. It lives in each task's
+`SUBMISSION.md`, which is written by the intern and is tied to the work rather than to the
+calendar.
 
-**A missing day stays missing.** That is accurate information, not a gap to be patched.
+## Intern/ — the intern's own account
 
-### Template
+One file per working week, named `week-01.md`, `week-02.md`, and so on.
 
-```markdown
-# YYYY-MM-DD
+This is the **only first-hand record in the repository.** Everything else — code, reviews,
+progress tables — describes what was produced. This describes what producing it was like:
+where the time actually went, what was confusing, what was abandoned and why.
 
-**Task:**
+Claude may reformat or summarize it on request. Claude **never** writes an entry, never
+fills in a blank one, and never reconstructs a week from the files that changed. What a
+week contained cannot be recovered from a git diff, and a fabricated entry would corrupt
+the one honest record here.
 
-## What I worked on
+**A missing week stays missing.** That is accurate information, not a gap to patch.
 
-## What I learned
-
-## What I implemented
-
-## Problems / blockers
-<!-- Be specific: which line, which error, how long. -->
-
-## How I solved them
-<!-- Or: did not solve, moved on. Also a real answer. -->
-
-## What remains unfinished
-
-## What I want to remember
-
-**Time spent:**
-```
+The section that matters most is **"How the week felt."** Too easy, too hard, too much
+reading, bored, lost — say it plainly. It is the only input that cannot be derived from
+the code, and it directly changes what gets assigned next.
 
 Short is fine. Three honest sentences beat a page of padding.
 
-## Weekly_Reports — Claude's
+## Manager/ — Claude's assessment
 
-One file per working week, named `week-01.md`, `week-02.md`, and so on. Written at the end
-of each five-day cycle, following the format in [CLAUDE.md](../CLAUDE.md) §93.
+One file per working week, following the format in [CLAUDE.md](../CLAUDE.md) §93.
 
 This is a manager's assessment, so Claude authors it and stands behind it. It is grounded
 only in evidence that exists in this repository — submitted code, review outcomes, task
-statuses, the intern's own daily entries — never in impressions from conversation. Where
-self-assessment and submitted evidence disagree, the report says so.
+statuses, the intern's own weekly entry — never in impressions from conversation. Where
+self-assessment and submitted evidence disagree, the report says so plainly.
 
 Its job is to log **improvement**, named concretely and pointed at the file that proves
 it. "Improved at Python" is not a finding. "Wrote a working median function including the
@@ -76,14 +71,6 @@ report a bad week is not worth keeping.
 
 ## Index
 
-### Daily
-
-| Date | Task | Entry |
-|---|---|---|
-| 2026-08-12 | AI-000, AI-001 | [2026-08-12.md](Daily_Reports/2026-08-12.md) |
-
-### Weekly
-
-| Week | Dates | Report |
-|---|---|---|
-| 01 | 2026-08-12 → | *due at the end of the week* |
+| Week | Dates | Intern | Manager |
+|---|---|---|---|
+| 01 | 2026-08-12 → 2026-08-18 | [week-01.md](Weekly_Reports/Intern/week-01.md) | *due at the end of the week* |

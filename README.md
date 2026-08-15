@@ -43,7 +43,7 @@ assessment evidence rather than assumed in advance.
 | [CLAUDE.md](CLAUDE.md) | Operating manual for the internship simulation |
 | [Learning_Progress.md](Learning_Progress.md) | Skills ledger — what is verified, and by what evidence |
 | [Work_Progress.md](Work_Progress.md) | Task and project board |
-| [Reports/](Reports/) | Daily entries written by me; weekly assessments written by my reviewer |
+| [Reports/](Reports/) | Weekly records — my own first-hand account, and my reviewer's assessment, kept separately |
 | [roadmap/](roadmap/) | Long-term plan and reserved assessment material |
 
 `tasks/` is the place to start. Task IDs run in order, so reading the folders top to
