@@ -15,33 +15,7 @@ evidence and the review recorded an `ACCEPTED` outcome.
 
 | ID | Title | Type | Priority | Status | Assigned | Due | Skill area |
 |---|---|---|---|---|---|---|---|
-| [AI-001](tasks/AI-001-statistics-tool/TASK.md) | Build a statistics tool in pure Python | Implementation | High | CHANGES REQUESTED | 2026-08-12 | 2026-08-12 | Python implementation, functions, lists, edge cases |
-
-### AI-001 — detail
-
-- **Objective:** Measure actual implementation ability — the largest open question in the
-  file — by having something built under observation.
-- **Deliverables:** `stats_tool.py` and `SUBMISSION.md`, both inside
-  `tasks/AI-001-statistics-tool/`. Stretch: read input from a file.
-- **Acceptance criteria:** See the task file. Runs; six statistics correct; mean and
-  median hand-written; even-length median handled; empty and non-numeric input survive;
-  one function per statistic; three verification checks; every line explainable.
-- **Submitted:** 2026-08-14. `stats_tool.py`, `learning.py`, `user_numbers.txt`,
-  `SUBMISSION.md`.
-- **Review result:** **CHANGES REQUESTED** — [REVIEW.md](tasks/AI-001-statistics-tool/REVIEW.md).
-  Five of nine criteria pass, three fail, one open pending the explain-your-code answers.
-- **Verified by execution, not by reading:** all six statistics return correct values.
-  Median verified on odd, even, even-unsorted and single-element inputs. The objective is
-  met — implementation ability is now measured and it is real.
-- **Failures, all engineering rather than Python:** the submitted program exits 1 with an
-  uncaught `ValueError` because `user_numbers.txt` contains `hello`; `SUBMISSION.md`
-  claims "all works"; no tests exist; the base `input()` requirement was silently replaced
-  by the stretch file-reading goal.
-- **The finding that matters:** the final version was never run before submission. This is
-  the single most consequential habit gap found so far and is now the primary target of
-  the rework.
-- **Notes:** Difficulty was deliberately uncertain. It landed correctly — hard enough to
-  produce real failures, not so hard that nothing was produced.
+| — | *No active task. AI-002 to be assigned.* | — | — | — | — | — | — |
 
 ---
 
@@ -80,9 +54,35 @@ settle it.
 | ID | Title | Status | Assigned | Completed | Review | Evidence |
 |---|---|---|---|---|---|---|
 | [AI-000](tasks/AI-000-baseline-assessment/TASK.md) | Baseline assessment and environment check | PARTIALLY ACCEPTED | 2026-08-12 | 2026-08-12 | [REVIEW.md](tasks/AI-000-baseline-assessment/REVIEW.md) | [floor-check.md](tasks/AI-000-baseline-assessment/floor-check.md) |
+| [AI-001](tasks/AI-001-statistics-tool/TASK.md) | Build a statistics tool in pure Python | **ACCEPTED** | 2026-08-12 | 2026-08-15 | [REVIEW.md](tasks/AI-001-statistics-tool/REVIEW.md) | [stats_tool.py](tasks/AI-001-statistics-tool/stats_tool.py) · [test_stats.py](tasks/AI-001-statistics-tool/test_stats.py) · [SUBMISSION.md](tasks/AI-001-statistics-tool/SUBMISSION.md) |
 
-Floor check accepted; remaining blocks cancelled by manager decision rather than by any
-shortfall in the submission. No rework required.
+**AI-000.** Floor check accepted; remaining blocks cancelled by manager decision rather
+than by any shortfall in the submission. No rework required.
+
+### AI-001 — closing record
+
+- **Objective:** Measure actual implementation ability — the largest open question in the
+  file — by having something built under observation. **Met.**
+- **Outcome:** ACCEPTED 2026-08-15 after three rework rounds. All nine acceptance criteria
+  verified by execution: 8 program runs and 4 tests, all correct, all exit code 0.
+- **Time:** 8.5 hours across four days — 2h learning first, 2h building, 2h learning while
+  building, 2.5h debugging. Roughly 2h/day, inside the 4h/day budget.
+- **First submission failed on:** an uncaught `ValueError` that exited 1; no tests; the
+  base `input()` requirement replaced by the stretch goal; `SUBMISSION.md` claiming "all
+  works" about a program that crashed.
+- **Root cause, established by asking rather than inferring:** he believed a traceback
+  ending in his own message was correct output. A knowledge gap, not a discipline failure.
+  The manager's first diagnosis was wrong and was withdrawn the same day — see Gap 7 in
+  `Learning_Progress.md`.
+- **Behaviours worth carrying forward:** restored the handler functions after being told
+  it was optional; found the `['']` empty-input bug unaided; correctly pushed back when
+  handed a decision that was the manager's to make; took the optional simplification after
+  being shown evidence he was wrong.
+- **Cost:** three rework rounds on a Level 2 task, with the same items raised more than
+  once. Addressed in AI-002 by requiring a self-check against the criteria before
+  resubmitting.
+
+---
 
 ---
 
@@ -105,17 +105,23 @@ establishes which prerequisites are actually in place.*
 
 ## Next planned step
 
-`AI-001` rework — five fixes, roughly 90 minutes. Then `AI-002`.
-
-The first implementation evidence is now in the file and it changes the plan. Python
-capability is confirmed, so `AI-002` does not need to re-teach syntax. What it must teach
-is the layer that failed today: running your own code before shipping it, writing checks,
-and reading the requirement you were actually given. `AI-002` will be built around
-testing and input handling rather than around new language features.
-
-`roadmap/ROADMAP.md` can now be committed to real phases — the prerequisite question that
-was blocking it is answered.
+1. **Commit AI-001.** Nothing is committed yet — this is the first real code in the
+   repository and Git is part of the training. Suggested message and split given to the
+   intern 2026-08-15.
+2. **Assign AI-002** — reading a real data file, `try`/`except` around file access, and
+   tests written *before* the code rather than after. Difficulty Level 2→3: the
+   requirement is stated, the approach is his.
+3. **Commit `roadmap/ROADMAP.md` to real phases.** The prerequisite question that was
+   blocking it is now answered.
 
 The roadmap stayed provisional until something had been built, and that was correct. The
 plan was rewritten twice on non-implementation evidence and both times the evidence was
 misleading. The third read, from a submitted program, was the first reliable one.
+
+**What AI-001 changes about the plan.** Python capability is confirmed, so AI-002 does not
+re-teach syntax. The layer that actually failed was engineering practice — running the
+program before shipping it, checking answers rather than eyeballing them, and reading the
+requirement given rather than the one imagined. AI-002 targets that layer, using new
+material (files, real data) only as the vehicle.
+
+**Weekly report** is due after 2026-08-18 — the first five-day cycle is not complete yet.

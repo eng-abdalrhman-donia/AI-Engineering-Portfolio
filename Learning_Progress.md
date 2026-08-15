@@ -19,11 +19,23 @@ or watched.
 
 ## Current state
 
-**As of 2026-08-14:** First implementation submitted and reviewed. Python is confirmed
-working — `Applied` for syntax and functions, `Practiced` for control flow, file handling
-and descriptive statistics. The open weakness is engineering discipline, not language
-knowledge: shipping unrun code, no tests, and requirement substitution. See the AI-001
-findings below.
+**As of 2026-08-15:** `AI-001` **ACCEPTED**. First real code in the repository:
+[`stats_tool.py`](tasks/AI-001-statistics-tool/stats_tool.py) and
+[`test_stats.py`](tasks/AI-001-statistics-tool/test_stats.py), both verified by execution.
+
+Python is confirmed — `Applied` for syntax and functions; `Practiced` for control flow,
+exceptions, file handling, modules, testing, debugging and descriptive statistics. Testing
+and debugging both moved from nothing to working in a single session.
+
+The open weakness is **process, not capability**: three rework rounds were needed because
+the acceptance criteria were not read back against the code before resubmitting. Green
+tests were also read as "finished" while the program was visibly broken for a real user.
+Both are addressed in AI-002.
+
+*(Superseded)* **As of 2026-08-14:** First implementation submitted and reviewed. Python
+is confirmed working — `Applied` for syntax and functions, `Practiced` for control flow,
+file handling and descriptive statistics. The open weakness is engineering discipline, not
+language knowledge: shipping unrun code, no tests, and requirement substitution.
 
 *(Superseded, kept for the record)* **As of 2026-08-12:** No skills have been demonstrated
 yet. `AI-000` is assigned but not yet submitted. Every row below is intentionally
@@ -147,16 +159,16 @@ time is not spent twice.
 |---|---|---|---|---|
 | Python syntax & data types | Applied | `stats_tool.py` — f-strings, list comprehension, `float()` conversion, correct `if __name__` guard | None found | Raise difficulty in AI-002 |
 | Control flow | Practiced | `stats_tool.py` — `for` accumulation loop, `if/else` on parity | Only simple forms used so far | Nested conditions, `while` loop |
-| Functions & scope | Applied | `stats_tool.py` — 7 functions, parameters, return values, one per statistic | Accepts parameters then overwrites them (`calculate_mean`, both median helpers). Suggests parameters are treated as declarations rather than as inputs | Fix in AI-001 rework, then re-check |
+| Functions & scope | Applied | `stats_tool.py` — 8 functions, one job each, callers check returned flags | Round one accepted parameters then overwrote them. **Corrected 2026-08-15** — dead parameters removed and call sites updated | Raise difficulty in AI-002 |
 | Mutability & reference semantics | Unassessed | — | Not exercised — `sorted()` used, never `.sort()` in place | Will surface with aliasing bugs |
-| Modules & imports | Introduced | `import math` present | Imported and never used. `if __name__ == "__main__"` used correctly, but reason for it not yet confirmed | Own module split, later |
+| Modules & imports | Practiced | `test_stats.py:14` — `import stats_tool`, called as `stats_tool.calculate_median(...)`. Chose whole-module import over named imports and gave a reason | `if __name__ == "__main__"` used correctly, but the reason for it is still unconfirmed — worth asking | Ask why the `__main__` guard matters |
 | Classes / OOP | Unassessed | — | — | Deferred |
-| Exceptions & error handling | Introduced | `try`/`except` used inside `handle_no_number_input`; `raise ValueError` used twice | **`raise` is being used as if it handled the error.** Nothing catches it, so the program exits 1 with a traceback. Core misunderstanding, not a slip | **AI-001 rework fix 1** |
-| File handling | Practiced | `read_input()` — `with open(...)`, `.read().splitlines()` | Hardcoded relative filename. `FileNotFoundError` from any other working directory | Flagged, deliberately not required in rework |
+| Exceptions & error handling | Practiced | `stats_tool.py:62-70` — `try`/`float()`/`except ValueError`, returning a flag the caller checks. 8 inputs, exit 0 throughout | Began by believing `raise` *handled* an error. **Corrected** — now understands `raise` creates it, the caller catches it, and an uncaught error exits 1. Has not met `finally`, custom exceptions, or catching across a call chain | AI-002 — `try`/`except` around file access |
+| File handling | Practiced | `read_txt_data()` — `with open(...)`, `.read().splitlines()`. Deleted on manager's decision once `input()` replaced it | Hardcoded relative filename; `FileNotFoundError` from any other directory. Deliberately never fixed | **AI-002** — real data files, paths, missing-file handling |
 | Virtual environments & packaging | Unassessed | — | — | Later |
-| Command line usage | Introduced | Program was run at some point during development | The **final** version was not run. Confirmed by the crash it shipped with | AI-001 rework — run before submitting |
-| Debugging | Introduced | Solved the even-length median case unaided after being stuck | Solved by searching for the method rather than by reasoning from a worked example. No use of `print()` tracing observed | AI-002 — a deliberate debugging task |
-| Testing | **Not Started** | None written, despite being acceptance criterion 7 | Confuses "features I built" with "checks I ran" — `SUBMISSION.md` §How I verified lists design decisions, not verifications | **AI-001 rework fix 3**, then AI-002 |
+| Command line usage | Practiced | Ran `stats_tool.py` and `test_stats.py` repeatedly through three rework rounds | — | — |
+| Debugging | **Practiced** | **Found the `['']` bug unaided** — worked out that pressing Enter yields `['']`, not `[]`, so the empty check passed when it should not have. Diagnosed, fixed (`stats_tool.py:57`), and reported it without being asked | Found by reasoning about the data, which is the right instinct. No debugger use yet, no `print()` tracing through a call chain | AI-002 — debug code he did not write |
+| Testing | **Practiced** | `test_stats.py` — 4 checks, all pass. Wrote his own `check()` harness and **explained the concept correctly in his own words** in the file header | Went from *"I know nothing about testing"* to a working suite in one session. Tests are written *after* the code, so they confirm rather than drive. Has not met `pytest`. Functions that print *and* return make output messy — shown, not yet fixed | **AI-002 — write the tests first** |
 
 ### Software Engineering
 
@@ -166,8 +178,9 @@ time is not spent twice.
 | GitHub workflow | Unassessed | — | — | After first commits |
 | Repository organization | Practiced | Files placed in the correct task folder without prompting | `numbers.txt` was named `user_numbers.txt` — task specified the name | Minor |
 | Code organization | Applied | One function per statistic, `main()` separated from the maths, clean top-to-bottom read | Duplication between the two median helpers — both re-sort and recount | Noted, not required yet |
-| Documentation | Introduced | `SUBMISSION.md` completed; `learning.py` well annotated with expected output | **`SUBMISSION.md` is factually wrong** — "all works" describes a program that exits 1. Design decision stated without the required reason | **AI-001 rework fix 4** |
-| Requirement reading | **Weak** | Delivered the stretch goal (file input) *instead of* the base requirement (`input()`). `input()` never called | Substituted a more interesting requirement for the assigned one, silently | **AI-001 rework fix 2** |
+| Documentation | Practiced | `SUBMISSION.md` — design decisions with reasons, an honest "what does not work", a specific "where I got stuck". `learning.py` annotated with expected output. `test_stats.py` header explains testing in his own words | Round one claimed "all works" about a crashing program — **corrected**. Made an unmeasured performance claim ("much better execution speed") — corrected to *measure it or do not claim it*. "How I verified it" still not filled with the four test results | AI-002 — documentation standard raised |
+| Requirement reading | Practiced | Round three completed all five requested fixes plus the one marked optional | Round one delivered the stretch goal instead of the base requirement. Three rework rounds were needed, with the same items raised more than once — the criteria list was not read back against the code before resubmitting | **AI-002 — self-check against acceptance criteria before submitting** |
+| Giving and taking review | **Practiced** | Argued back correctly when handed a decision that was the manager's to make ("delete or wire up `read_txt_data()` — this is your decision, not mine"). Acted on every other point, or gave a reason instead | Appeared unprompted in week one. Exactly the §118.9 behaviour | Keep encouraging |
 | Logging | Not Started | — | — | Deferred |
 | Reproducibility | Unassessed | — | — | AI-000 |
 
@@ -252,11 +265,14 @@ they are marked resolved with a date and the evidence that resolved them.*
 | # | Gap | Detected | Priority | Status | Resolved by |
 |---|---|---|---|---|---|
 | 1 | **Implementation ability unmeasured.** Substantial theory absorbed, nothing built under observation. The largest open question in this file. | 2026-08-12, floor check | Critical | **Resolved 2026-08-14** | `AI-001` — `stats_tool.py` runs, 7 functions, all six statistics verified correct by execution. He can implement. The finding is preserved because the *direction* of the error matters: ability was underestimated twice in a row, by the intern and then by the manager |
-| 7 | **Ships without running the final version.** Submitted a program that exits 1 while reporting "all works" in writing | 2026-08-14, AI-001 | **Critical** | Open | AI-001 rework. This is the single highest-value habit to fix and outranks every technical gap in this table |
-| 8 | Believes `raise` handles an error. It creates one — nothing catches it, so the program dies with a traceback | 2026-08-14, AI-001 `stats_tool.py:61,71` | High | Open | AI-001 rework fix 1 |
-| 9 | No concept of a test. Described features built when asked for checks run | 2026-08-14, AI-001 `SUBMISSION.md` | High | Open | AI-001 rework fix 3, then a dedicated testing task in AI-002 |
+| 7 | ~~**Ships without running the final version.**~~ **Withdrawn same day — the manager was wrong.** The intern did run it. He believed a traceback ending in his own error message was correct output. The real gap is Gap 8, not a discipline failure. "All works" was an honest report of a genuine belief, not an unchecked claim | 2026-08-14, AI-001 | — | **Withdrawn 2026-08-14** | Superseded by Gap 8. Kept visible because the misdiagnosis is instructive: the manager inferred a habit from an artifact without asking, and the artifact had a second explanation |
+| 8 | **Believes `raise` handles an error, and that a traceback is normal output.** `raise` creates the error; nothing catches it, so the program dies. Confirmed directly by the intern: *"I thought that this is the normal behavior"* | 2026-08-14, AI-001 `stats_tool.py:61,71` + intern's own account | Critical | **Resolved 2026-08-15** | `stats_tool.py:62-70` — handles cleanly, exit 0 on all 8 inputs. Also learned what an exit code is and why `1` means failure to the wider system |
+| 9 | **No concept of a test.** Read "write 3 checks" as "handle 3 cases". Confirmed by the intern: *"I thought that you asked me to add 3 test checks"* | 2026-08-14, AI-001 `SUBMISSION.md` + intern's own account | High | **Resolved 2026-08-15** | `test_stats.py` — 4 passing checks and a correct explanation of the concept in his own words. Note the unlock: the framing that landed was *"you already test with your eyes; a test file is the same thing written down so the computer looks instead"* |
+| 12 | **Returns `True` on one path and implicit `None` on another.** Worked only because `None` is falsy; any direct comparison breaks | 2026-08-15, AI-001, found by the intern's own test 4 | Medium | **Resolved 2026-08-15** | `stats_tool.py:60,70` — explicit `return False` added. Found by a test rather than by review, which is the first time that has happened |
+| 13 | **Tests passed while the program was visibly broken** — the prompt was written on a commented-out line, so users saw a blank screen. Green tests were read as "finished" | 2026-08-15, AI-001 `stats_tool.py:58` | Medium | Open | Standing rule: run the program *and* the tests before submitting. Neither replaces the other |
+| 14 | **Claimed a performance benefit without measuring it** — *"much better execution speed"* for comma-splitting, against a version never built, on an input of six numbers | 2026-08-15, AI-001 `SUBMISSION.md` | Medium | Open | Rule given: measure it or do not claim it. Will matter most when model accuracy claims start |
 | 10 | **Worked 10 hours against a 3.5-hour budget and never used the 20-minute stuck rule.** Sustainability risk — two prior abandonments are on record | 2026-08-14, AI-001 `SUBMISSION.md` | High | Open | Cause not yet known. Asked for the split between reading, building and being stuck before deciding the fix |
-| 11 | Substituted a more interesting requirement for the assigned one, without flagging it | 2026-08-14, AI-001 | Medium | Open | AI-001 rework fix 2 |
+| 11 | Delivered the stretch goal instead of the base requirement. **Downgraded after the intern's account** — he read "extra, only if you finish" as a challenge to attempt the harder option, not as work to do afterwards. A fair reading of wording the manager chose | 2026-08-14, AI-001 | Low | Open | AI-001 rework fix 2. Shared lesson: task wording states requirements explicitly, and the intern flags any substitution he makes |
 | 2 | Theory-without-practice cycle has caused two abandonments (ML Specialization, data analysis course) | 2026-08-12, floor check Q-B | Critical | Mitigated by policy, not resolved | `CLAUDE.md` §112 — learn-then-implement ratio |
 | 3 | Mathematics background beyond secondary school unknown — floor check Q11 was not answered | 2026-08-12 | Medium | Open | Ask again before the maths track is planned |
 | 4 | Variable model is C/C++ flavoured ("pointer to memory") rather than Python's name-binding model | 2026-08-12, floor check Q2 | Low for now | Open | Address when aliasing or mutable-default bugs first appear |
@@ -284,3 +300,13 @@ Chronological record of status changes. Earlier findings are never overwritten.
 | 2026-08-14 | Gap 1 | **Resolved** | Implementation ability measured and confirmed real. The largest open question in the file is closed |
 | 2026-08-14 | Gaps 7–11 | Five gaps opened | All are engineering discipline rather than Python knowledge. Gap 7 — shipping unrun code — is the highest priority item in this file |
 | 2026-08-14 | *(overall)* | Diagnosis revised: **"theory-heavy, implementation-absent" → "can implement; lacks engineering discipline"** | `AI-001` review. The §111 finding that recognition overestimates and self-report underestimates held again — a third data point, now from production rather than recognition |
+| 2026-08-14 | Gap 7 | **Withdrawn hours after being opened.** Diagnosis corrected from *"ships without running"* to *"ran it, misread the output"* | The intern stated he had tested it and believed the traceback was normal. The code supports him — the message inside `raise` is what someone writes when they think that is how you report a problem. **Manager error: a habit was inferred from an artifact without asking, and the artifact had a second explanation.** Same error class as the 2026-08-12 downgrade on self-report. Recorded twice now |
+| 2026-08-14 | Gaps 8, 9 | Reclassified from technical detail to **root cause**, on the intern's own account | Gap 8 absorbs the withdrawn Gap 7 and is now Critical. Gap 9 confirmed as a never-encountered concept rather than a skipped step, which changes it from a correction into a teaching task |
+| 2026-08-15 | Testing | **`Not Started` → `Practiced`** | `AI-001` accepted. `test_stats.py`, 4 passing checks, own `check()` harness, concept explained correctly in his own words. Went from "I know nothing about testing" to a working suite inside one session |
+| 2026-08-15 | Debugging | `Introduced` → **`Practiced`** | Found the `['']` empty-input bug unaided, diagnosed it by reasoning about the data, fixed it, and reported it without being asked. First independent debugging in the file |
+| 2026-08-15 | Exceptions & error handling | `Introduced` → `Practiced` | Misunderstanding corrected. Program handles 8 inputs cleanly, exit 0 throughout. Also learned what an exit code is |
+| 2026-08-15 | Modules & imports, Command line, Documentation, Requirement reading | `Introduced`/`Weak` → `Practiced` | Evidence across `test_stats.py`, three rework rounds, and a rewritten `SUBMISSION.md` |
+| 2026-08-15 | *(new row)* Giving and taking review | → `Practiced` | Correctly refused a decision that belonged to the manager. Acted on every other review point or argued back with a reason |
+| 2026-08-15 | Gaps 8, 9, 12 | **Resolved** | `AI-001` accepted, all nine criteria verified by execution |
+| 2026-08-15 | Gaps 12–14 | Three gaps opened, two resolved same day | Gap 12 was found by the intern's own test rather than by review — the first time a test caught something a human read past |
+| 2026-08-15 | *(overall)* | **`AI-001` ACCEPTED.** Diagnosis now: *can implement, can test, can debug; needs to close the loop before submitting* | Three rework rounds, all criteria met. The remaining weakness is process — reading the criteria back against the code — not capability |
