@@ -8,9 +8,10 @@
 | **Priority** | High |
 | **Estimated time** | 3.5 hours |
 | **Difficulty** | Level 2 — Partly guided |
-| **Status** | CHANGES REQUESTED |
+| **Status** | DONE |
 | **Assigned** | 2026-08-12 |
 | **Submitted** | 2026-08-14 |
+| **Accepted** | 2026-08-15 |
 | **Skill area** | Python, functions, lists, edge cases |
 
 ---
@@ -137,8 +138,11 @@ Put these in this folder — `tasks/AI-001-statistics-tool/`:
 2. `SUBMISSION.md` — the empty form is already here. Fill it in.
 3. `numbers.txt` — only if you did the extra part
 
-Also write your day in
-[Reports/Daily_Reports/2026-08-12.md](../../Reports/Daily_Reports/2026-08-12.md).
+Also write your week in
+[Reports/Weekly_Reports/Intern/week-01.md](../../Reports/Weekly_Reports/Intern/week-01.md).
+
+> *Updated 2026-08-15: this task originally asked for a daily report. Daily reports were
+> replaced by weekly ones because tasks here span several days. See CLAUDE.md §115.*
 
 ## Acceptance criteria
 
@@ -213,8 +217,15 @@ I will not hand you the answer straight away. I will also not leave you stuck.
 
 ## Review
 
-**Outcome:** CHANGES REQUESTED — 2026-08-14 — [REVIEW.md](REVIEW.md)
+**Outcome:** **ACCEPTED** — 2026-08-15 — [REVIEW.md](REVIEW.md)
 
-Maths correct, including the even-length median. Program crashes on the submitted input
-file, no tests written, and the base `input()` requirement was replaced by the stretch
-goal. Five fixes requested; roughly 90 minutes of work.
+First round was CHANGES REQUESTED on 2026-08-14: maths correct including the even-length
+median, but the program crashed on its own input file, no tests existed, and the base
+`input()` requirement had been replaced by the stretch goal.
+
+Accepted after three rework rounds. All nine criteria met and verified by execution —
+8 program runs and 4 tests, all correct, all exit 0. Deliverables: `stats_tool.py`,
+`test_stats.py`, `SUBMISSION.md`, plus `learning.py` as study evidence.
+
+**Objective met.** Implementation ability is now measured. Gap 1 in `Learning_Progress.md`
+is closed.

@@ -4,8 +4,167 @@
 |---|---|
 | **Task** | AI-001 — Build a statistics tool in pure Python |
 | **Reviewed** | 2026-08-14 |
-| **Outcome** | **CHANGES REQUESTED** |
+| **Re-reviewed** | 2026-08-15 |
+| **Outcome** | **ACCEPTED** — 2026-08-15, after three rework rounds |
 | **Reviewer** | Claude (manager) |
+
+---
+
+## Correction — added 2026-08-14, after the intern replied
+
+**I got finding 2 wrong. The record is corrected here; the original text is left below
+unchanged.**
+
+I wrote that the final version was never run before submission. The intern says he did run
+it, and believed a traceback ending in his own message was the correct output.
+
+I accept that, and the code supports it. He wrote a clear, polite message inside `raise`.
+That is what a person does when they think `raise` is the way to report a problem to a
+user. He then ran it, saw his message on the last line, and concluded it worked.
+
+**So the diagnosis changes:**
+
+| | Wrong | Correct |
+|---|---|---|
+| **What happened** | Did not run the final version | Ran it, and misread what he saw |
+| **The gap** | Discipline — shipping unchecked work | Knowledge — does not yet know what a crash looks like |
+| **"All works"** | An unchecked claim | An honest report of a genuine belief |
+
+**He did not lie and he did not skip the check.** That distinction matters more than the
+bug does, and it was mine to get right.
+
+Gap 7 in `Learning_Progress.md` is rewritten accordingly. The remaining fix is unchanged —
+the program must still stop crashing — but the reason he shipped it is not a discipline
+failure.
+
+Finding 4 also softens. He read "extra, only if you finish" as a challenge to attempt the
+harder version, not as work to do afterwards. That is a fair reading of the wording, and
+the wording was mine. Recorded as a lesson in stating requirements, shared between us.
+
+---
+
+## Final verdict — 2026-08-15
+
+**ACCEPTED.** All nine acceptance criteria met. Verified by execution, not by reading.
+
+| # | Criterion | Final |
+|---|---|---|
+| 1 | Runs and does not crash | **PASS** — 8 inputs, exit 0 throughout |
+| 2 | All six statistics shown | **PASS** |
+| 3 | Mean and median hand-written, no library | **PASS** |
+| 4 | Even-length median correct | **PASS** — including unsorted input |
+| 5 | Bad input does not crash it | **PASS** — empty, text, blank field, all clean |
+| 6 | Each statistic has its own function | **PASS** |
+| 7 | At least 3 checks exist and pass | **PASS** — `test_stats.py`, 4 of 4 |
+| 8 | `SUBMISSION.md` honest about what does not work | **PASS** — declared the missing test file rather than hiding it |
+| 9 | Can explain any line | **PASS** — 2 of 3 answers correct; the wrong one was productively wrong |
+
+**Final run — 8 inputs, all correct, all exit 0:** `4, 8, 6` · `10,1,3,2` (even, unsorted)
+· `4,8,hello` · empty · `1.5, 2.5` · `7` · `-5, 0, 5` · `2e3, 1000`.
+**Tests — 4 of 4 pass.** Prompt now displays.
+
+### Round-three changes, all completed
+
+| Fix | Evidence |
+|---|---|
+| `return False` added to both handlers | `stats_tool.py:60,70` — test 4 now passes |
+| Prompt moved onto the live line | `stats_tool.py:52` — dead commented line deleted |
+| Three dead parameters removed | `stats_tool.py:16,23,32` and call sites updated |
+| `read_txt_data()` deleted | Manager decision; returns in AI-002 where files are the point |
+| **Optional** — nested `try` collapsed to a single `float()` | `stats_tool.py:62-70`, six lines to four, one nesting level removed |
+
+The optional simplification was taken. It followed directly from getting Q2 wrong and then
+being shown the evidence — the correction was absorbed and acted on in the same round.
+
+### What this task established
+
+**The objective was to measure implementation ability. It is measured, and it is real.**
+Gap 1 — the largest open question in the file — is closed.
+
+Three findings worth carrying forward:
+
+1. **Correction absorption is good.** Every point raised was either fixed or argued
+   against with a reason. Nothing was ignored, and nothing was accepted passively.
+2. **He pushed back correctly, once.** Told to "delete or wire up `read_txt_data()`", he
+   replied that the decision was the manager's to make, not his. He was right. That is the
+   behaviour §118.9 asks for and it appeared unprompted in the first week.
+3. **Self-directed improvement happened twice** — restoring the handler functions after
+   being told it was optional, and finding the `['']` bug unaided.
+
+### What did not go well
+
+- Three rework rounds for a Level 2 task. The same three items were raised more than once
+  before being actioned. A checklist read against the code before resubmitting would have
+  collapsed this into one round.
+- Tests all passed while the prompt was commented out and invisible to users. The lesson —
+  tests do not replace running the program — was learned by seeing it happen.
+- The "How I verified it" section of `SUBMISSION.md` still needs the four test results
+  written into it. Not blocking acceptance; carried into AI-002's documentation standard.
+
+---
+
+## Rework progress — updated 2026-08-15
+
+| Fix | Status | Verified |
+|---|---|---|
+| 1 — stop the crash | **DONE** | 2026-08-14, 7 runs, all exit 0, no traceback |
+| 2 — put `input()` back | **DONE** | 2026-08-15, comma-separated parsing, 7 inputs, all correct. No prompt text shown to the user — flagged |
+| 3 — write real checks | **NOT DONE** | No `test_stats.py`. Honestly declared in `SUBMISSION.md`: *"I have no idea about writing test_stats.py"* |
+| 4 — fix `SUBMISSION.md` | **MOSTLY DONE** | Design decision now has reasons; "what does not work" and "where I got stuck" are specific and honest. "How I verified" still blank; one unmeasured performance claim |
+| 5 — clean up | **PARTLY** | `import math`, dead `val`, unused `as e` all removed. **Dead parameters still present** in `calculate_mean` and both median helpers |
+
+### Second-round findings — 2026-08-15
+
+**Unrequested structural improvement, credited.** The previous round noted that
+`handle_empty_input` and `handle_non_number_input` had been deleted and inlined, and
+explicitly marked restoring them as *not required*. The intern restored them anyway, and
+converted them from `raise` to returning a truthy flag that `main()` checks. This is the
+correct target that the first two rounds were each half of: good structure **and** correct
+error handling. Done unprompted, off a note labelled optional.
+
+**Self-found bug, credited.** The intern discovered that pressing Enter with no input
+produces `['']`, not `[]`, so the empty check passed when it should not have. He diagnosed
+it, fixed it (`stats_tool.py:64`), and reported it in `SUBMISSION.md` without being asked.
+First independent debugging in the file.
+
+**Verified by execution — 7 of 7 correct**, exit 0 throughout: `4, 8, 6` · `10,1,3,2`
+(even) · `4,8,6,hello` · empty · `1.5, 2.5` · `7` · `4,,6`. Whitespace after commas is
+handled, because `float()` strips it.
+
+**Outstanding, in priority order:**
+
+1. No tests. This is the last substantive gap and the reason the task is not yet accepted.
+2. `input()` is called with no prompt string, so the program asks the user nothing and
+   waits on a blank line. Requirement 1 was "ask the user for numbers".
+3. `read_txt_data()` is now dead code — never called by anything.
+4. Dead parameters, unchanged from round one.
+5. `SUBMISSION.md` claims comma-splitting has *"much better execution speed"*. No
+   measurement was taken. Unsupported performance claims are an engineering habit worth
+   correcting early.
+
+**Time budget concern withdrawn.** 8.5 hours across 2026-08-12 to 2026-08-15 is roughly
+2 hours per working day, well inside the 4-hour limit. The original "10 hours" figure was
+read as a single day; it was not. The §71 sustainability worry does not apply.
+
+**Fix 1 verified by execution**, including the original failing input rebuilt by the
+manager: bad text, empty file, blank line mid-file, decimals, even-length and odd-length
+lists. Clean message every time, exit code 0 every time.
+
+**Approach taken was not the one hinted, and was better.** The hint was to catch the
+exception in `main()`. The intern instead deleted both `raise` statements and returned
+early with a printed message. For a top-level input check this is simpler and correct —
+it removes the need for the exception rather than handling it. Recorded because the
+intern chose it unprompted.
+
+**Cost of that approach, noted for the intern:** `handle_empty_input` and
+`handle_no_number_input` were deleted and inlined, so `main()` now reads input, validates
+it, converts it, computes and prints. Five jobs in one function. The earlier version's
+structure was better; the earlier version's error handling was worse. The target is both.
+
+**Separate finding — the failing input was deleted.** `user_numbers.txt` was emptied to
+0 bytes, so the file submitted for re-check could no longer reproduce the bug it was
+meant to prove fixed. The manager had to reconstruct the `hello` case to verify anything.
+This is the direct practical argument for fix 3 and was used to motivate it.
 
 ---
 
@@ -312,10 +471,14 @@ messaged me. You were meant to, after 20 minutes.
 You solved it, so it worked out. But I would rather you message me and be wrong than sit
 alone for hours. That rule is not a test of toughness. Using it is not failing.
 
-**Your daily report is empty.**
-[Reports/Daily_Reports/2026-08-12.md](../../Reports/Daily_Reports/2026-08-12.md) still has
-my instruction lines in it. Fill it in. I will never write in that file — it is the only
-first-hand record in this repository, and if I wrote it, it would be worth nothing.
+**Your report is empty.**
+[Reports/Weekly_Reports/Intern/week-01.md](../../Reports/Weekly_Reports/Intern/week-01.md)
+still has my instruction lines in it. Fill it in. I will never write in that file — it is
+the only first-hand record in this repository, and if I wrote it, it would be worth
+nothing.
+
+> *Updated 2026-08-15: this originally pointed at a daily report file. Daily reports were
+> replaced by weekly ones on the intern's request. See CLAUDE.md §115.*
 
 ---
 

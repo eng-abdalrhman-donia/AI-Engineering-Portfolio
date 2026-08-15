@@ -1,5 +1,3 @@
-import math
-
 def calculate_minimum(user_numbers):
     return min(user_numbers)
 
@@ -15,14 +13,14 @@ def calculate_summation(user_numbers):
         result += number
     return result
 
-def calculate_mean(user_numbers, count, summation):
+def calculate_mean(user_numbers):
     count = calculate_count(user_numbers)
     summation = calculate_summation(user_numbers)
     mean = float(summation / count)
 
     return mean
 
-def calculate_median_if_odd(user_numbers, count):
+def calculate_median_if_odd(user_numbers):
     count = calculate_count(user_numbers)
     sorted_user_numbers = sorted(user_numbers)
     
@@ -31,7 +29,7 @@ def calculate_median_if_odd(user_numbers, count):
 
     return odd_median
 
-def calculate_median_if_even(user_numbers, count):
+def calculate_median_if_even(user_numbers):
     count = calculate_count(user_numbers)
     sorted_user_numbers = sorted(user_numbers)
 
@@ -45,40 +43,44 @@ def calculate_median_if_even(user_numbers, count):
 def calculate_median(user_numbers):
     count = calculate_count(user_numbers)
     if count % 2 == 0:
-        median = calculate_median_if_even(user_numbers, count)
+        median = calculate_median_if_even(user_numbers)
     else:
-        median = calculate_median_if_odd(user_numbers, count)
+        median = calculate_median_if_odd(user_numbers)
     return median
 
-def read_input():
-    with open("user_numbers.txt", "r") as file:
-            user_numbers = file.read().splitlines()
+def read_user_input():
+    user_numbers = input("Hi, enter your numbers:\n").split(',')
 
     return user_numbers
 
 def handle_empty_input(user_numbers):
-    if len(user_numbers) == 0:
-        raise ValueError("Please, enter at least one number and retry!")
+    if len(user_numbers) == 0 or (len(user_numbers) == 1 and user_numbers[0] == ''):
+        print("Please, enter at least one number and retry!")
+        return True
+    return False
 
-def handle_no_number_input(user_numbers):
+def handle_non_number_input(user_numbers):
     for number in user_numbers:
-            try:
-                val = int(number)
-            except ValueError:
-                try:
-                    val = float(number)
-                except ValueError:
-                    raise ValueError("Please, enter only numbers then retry!")
+        try:
+            float(number)
+        except ValueError:
+            print("Only numbers allowed!")
+            return True
+                
+    return False
 
 def main():
-    user_numbers = read_input()
+    user_numbers = read_user_input()
 
     #   Handling empty inputs:
-    handle_empty_input(user_numbers)
-
+    if handle_empty_input(user_numbers):
+        return
+    
     #   Handling non-number inputs:
-    handle_no_number_input(user_numbers)
+    if handle_non_number_input(user_numbers):
+        return
 
+    #   Convert list elements into float:
     user_numbers = [float(x) for x in user_numbers]
 
     #   Calculating the stats:
@@ -86,7 +88,7 @@ def main():
     maximum = calculate_maximum(user_numbers)
     count = calculate_count(user_numbers)
     summation = calculate_summation(user_numbers)
-    mean = calculate_mean(user_numbers, count, summation)
+    mean = calculate_mean(user_numbers)
     median = calculate_median(user_numbers)
 
     #   Now, printing the stats:
