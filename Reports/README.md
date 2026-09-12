@@ -55,7 +55,7 @@ Short is fine. Three honest sentences beat a page of padding.
 
 ## Manager/ — Claude's assessment
 
-One file per working week, following the format in [CLAUDE.md](../CLAUDE.md) §93.
+One file per working week, following the format in [docs/TASK_SYSTEM.md](../docs/TASK_SYSTEM.md).
 
 This is a manager's assessment, so Claude authors it and stands behind it. It is grounded
 only in evidence that exists in this repository — submitted code, review outcomes, task
@@ -73,4 +73,4 @@ report a bad week is not worth keeping.
 
 | Week | Dates | Intern | Manager |
 |---|---|---|---|
-| 01 | 2026-08-12 → 2026-08-18 | [week-01.md](Weekly_Reports/Intern/week-01.md) | *due at the end of the week* |
+| 01 | 2026-08-12 → 2026-08-18 | [week-01.md](Weekly_Reports/Intern/week-01.md) — *template still unfilled* | [week-01.md](Weekly_Reports/Manager/week-01.md) — written late, 2026-09-09 |

@@ -26,14 +26,22 @@ The value on offer is the quality of the engineering and the honesty of the reco
 
 | | |
 |---|---|
-| **Phase** | Onboarding |
-| **Week** | 1 |
-| **Current focus** | Baseline skill assessment (`AI-000`) |
-| **Skills verified so far** | None — assessment not yet submitted |
+| **Phase** | 0 — *Can I build anything?* · 1 of 3 programs complete |
+| **Last accepted task** | [`AI-001`](tasks/AI-001-statistics-tool/) — statistics tool in pure Python, accepted 2026-08-15 |
+| **Current focus** | [`AI-002`](tasks/AI-002-csv-report/) — reading a messy CSV file, handling bad rows, and writing the tests *before* the code |
+| **Skills verified so far** | Python syntax, functions and code organization at *Applied*; control flow, exceptions, file handling, modules, testing, debugging, descriptive statistics and Git at *Practiced*. Evidence in [Learning_Progress.md](Learning_Progress.md) |
 | **Projects completed** | None yet |
+| **Last recorded activity** | 2026-09-09 |
 
-The roadmap is deliberately not written yet. It will be built from the baseline
-assessment evidence rather than assumed in advance.
+The roadmap was deliberately left unwritten until something had been built, so that it
+would be based on evidence rather than assumption. That evidence now exists, and the phases
+in [roadmap/ROADMAP.md](roadmap/ROADMAP.md) were committed on 2026-09-09 — Phase 0 is
+sliced into three named tasks with an exit condition stated as demonstrable capability
+rather than as topics covered.
+
+Phases move on demonstrated capability, not on elapsed time. There is a three-week gap in
+this record with no work in it. It is left visible rather than tidied away, because a
+progress record that only shows the good weeks is not evidence of anything.
 
 ## Repository map
 
@@ -41,6 +49,7 @@ assessment evidence rather than assumed in advance.
 |---|---|
 | [tasks/](tasks/) | One folder per task — the assignment, the work, and the review together |
 | [CLAUDE.md](CLAUDE.md) | Operating manual for the internship simulation |
+| [docs/](docs/) | Reference detail — competency map, task and review templates, repository conventions |
 | [Learning_Progress.md](Learning_Progress.md) | Skills ledger — what is verified, and by what evidence |
 | [Work_Progress.md](Work_Progress.md) | Task and project board |
 | [Reports/](Reports/) | Weekly records — my own first-hand account, and my reviewer's assessment, kept separately |

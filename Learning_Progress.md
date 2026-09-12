@@ -3,7 +3,8 @@
 Skills ledger. This file records what has been **demonstrated**, not what has been read
 or watched.
 
-**Status values:** `Not Started` → `Introduced` → `Practiced` → `Applied` → `Comfortable` → `Strong`
+**Status values:** `Not Started` → `Introduced` → `Practiced` → `Applied` → `Comfortable` → `Strong`,
+plus `Unassessed`. Defined once in [CLAUDE.md](CLAUDE.md) §3.3 — this file follows that vocabulary.
 
 **Rules for this file:**
 - A status only moves on evidence. The evidence column must point at something real
@@ -31,6 +32,12 @@ The open weakness is **process, not capability**: three rework rounds were neede
 the acceptance criteria were not read back against the code before resubmitting. Green
 tests were also read as "finished" while the program was visibly broken for a real user.
 Both are addressed in AI-002.
+
+**Added 2026-09-09.** Git was assessed for the first time, from history rather than from a
+task. Five commits exist and are pushed to GitHub, so `Git fundamentals` moves to
+`Practiced` and `GitHub workflow` to `Introduced`. The weakness is commit hygiene, not the
+tool: unrelated concerns are bundled into one commit, and the messages were suggested
+rather than written. This row was three weeks stale before anyone looked.
 
 *(Superseded)* **As of 2026-08-14:** First implementation submitted and reviewed. Python
 is confirmed working — `Applied` for syntax and functions, `Practiced` for control flow,
@@ -80,13 +87,13 @@ has run at least twice.
 
 Stated cause of the last stall, in the intern's words: *"I'm burned with theoretical
 content, I love implementing things and interact with them, not only study study like a
-fool student."* Treated as a design constraint. Encoded in `CLAUDE.md` §111 and §112.
+fool student."* Treated as a design constraint. Encoded in `CLAUDE.md` §3.2 (evidence over self-report) and §4.2 (learn then implement).
 
 ### Consequence for this ledger
 
 Statuses below stay `Unassessed` despite the floor check. Correctly predicting what
 `"5" + "2"` evaluates to is recognition, not production, and this ledger records what can
-be produced. Per §59, only implementations move a status — and nothing has been built
+be produced. Per `CLAUDE.md` §3.1, only implementations move a status — and nothing has been built
 under observation yet.
 
 `AI-001` is the first task designed to generate that evidence.
@@ -174,13 +181,13 @@ time is not spent twice.
 
 | Topic | Status | Evidence | Weaknesses | Next Action |
 |---|---|---|---|---|
-| Git fundamentals | Unassessed | — | Nothing committed yet — AI-001 work is all untracked | Commit AI-001 after rework |
-| GitHub workflow | Unassessed | — | — | After first commits |
+| Git fundamentals | **Practiced** | 5 commits 2026-08-12 → 2026-08-15, all pushed to `origin/main`. `.gitignore` in place from the first commit. Split the 2026-08-15 work into separate commits as suggested | Commits bundle unrelated concerns — `8868d51` mixes his `stats_tool.py` with the manager's `REVIEW.md` and both progress ledgers. Two docs-only commits typed `feat:` instead of `docs:`; one message names one file while changing two. Messages were suggested by the manager on 2026-08-15, so their wording is **not** independent evidence. No branch used yet | AI-002 — one concern per commit, correct type, and write the message himself |
+| GitHub workflow | **Introduced** | Remote `origin` configured; local `main` is level with `origin/main`, so every commit is pushed | Push only. No branches, no pull requests, no issues. Not yet exercised beyond `git push` | Introduce a branch when AI-002 hits a rework round |
 | Repository organization | Practiced | Files placed in the correct task folder without prompting | `numbers.txt` was named `user_numbers.txt` — task specified the name | Minor |
 | Code organization | Applied | One function per statistic, `main()` separated from the maths, clean top-to-bottom read | Duplication between the two median helpers — both re-sort and recount | Noted, not required yet |
 | Documentation | Practiced | `SUBMISSION.md` — design decisions with reasons, an honest "what does not work", a specific "where I got stuck". `learning.py` annotated with expected output. `test_stats.py` header explains testing in his own words | Round one claimed "all works" about a crashing program — **corrected**. Made an unmeasured performance claim ("much better execution speed") — corrected to *measure it or do not claim it*. "How I verified it" still not filled with the four test results | AI-002 — documentation standard raised |
 | Requirement reading | Practiced | Round three completed all five requested fixes plus the one marked optional | Round one delivered the stretch goal instead of the base requirement. Three rework rounds were needed, with the same items raised more than once — the criteria list was not read back against the code before resubmitting | **AI-002 — self-check against acceptance criteria before submitting** |
-| Giving and taking review | **Practiced** | Argued back correctly when handed a decision that was the manager's to make ("delete or wire up `read_txt_data()` — this is your decision, not mine"). Acted on every other point, or gave a reason instead | Appeared unprompted in week one. Exactly the §118.9 behaviour | Keep encouraging |
+| Giving and taking review | **Practiced** | Argued back correctly when handed a decision that was the manager's to make ("delete or wire up `read_txt_data()` — this is your decision, not mine"). Acted on every other point, or gave a reason instead. **2026-09-09 — second instance, and this one was a proposal rather than a pushback:** reviewed the `AI-002` task document and identified that mixing teaching into a specification made both worse. Proposed splitting it into `LESSON.md` + `TASK.md`. Accepted; now the standard for every task ([docs/TASK_SYSTEM.md](docs/TASK_SYSTEM.md) §2) | Appeared unprompted in week one and again in week five. Exactly the behaviour `CLAUDE.md` §1.3 asks for. Moving from *"that decision is not mine"* to *"here is a better design"* is a step up | Keep encouraging. Watch whether this transfers to reviewing **code** structure, not only document structure |
 | Logging | Not Started | — | — | Deferred |
 | Reproducibility | Unassessed | — | — | AI-000 |
 
@@ -273,9 +280,9 @@ they are marked resolved with a date and the evidence that resolved them.*
 | 14 | **Claimed a performance benefit without measuring it** — *"much better execution speed"* for comma-splitting, against a version never built, on an input of six numbers | 2026-08-15, AI-001 `SUBMISSION.md` | Medium | Open | Rule given: measure it or do not claim it. Will matter most when model accuracy claims start |
 | 10 | **Worked 10 hours against a 3.5-hour budget and never used the 20-minute stuck rule.** Sustainability risk — two prior abandonments are on record | 2026-08-14, AI-001 `SUBMISSION.md` | High | Open | Cause not yet known. Asked for the split between reading, building and being stuck before deciding the fix |
 | 11 | Delivered the stretch goal instead of the base requirement. **Downgraded after the intern's account** — he read "extra, only if you finish" as a challenge to attempt the harder option, not as work to do afterwards. A fair reading of wording the manager chose | 2026-08-14, AI-001 | Low | Open | AI-001 rework fix 2. Shared lesson: task wording states requirements explicitly, and the intern flags any substitution he makes |
-| 2 | Theory-without-practice cycle has caused two abandonments (ML Specialization, data analysis course) | 2026-08-12, floor check Q-B | Critical | Mitigated by policy, not resolved | `CLAUDE.md` §112 — learn-then-implement ratio |
+| 2 | Theory-without-practice cycle has caused two abandonments (ML Specialization, data analysis course) | 2026-08-12, floor check Q-B | Critical | Mitigated by policy, not resolved | `CLAUDE.md` §4.2 — learn-then-implement ratio |
 | 3 | Mathematics background beyond secondary school unknown — floor check Q11 was not answered | 2026-08-12 | Medium | Open | Ask again before the maths track is planned |
-| 15 | **Prior ML study has decayed.** Intern reports: *"I almost forgot everything I studied before, I need to review and study over again for a lot of things."* Invalidates the roadmap's Phase 2 premise, which assumed the ML Specialization content survived as recognition and needed only to be built | 2026-08-15, intern's own account | **High** | Open | Roadmap Phase 2 re-scoped from *rebuild what you know* to *learn it properly by building it*. **Method does not change** — §112 and §116 already forbid re-watching lectures. Only pacing changes: smaller slices, no assumed prerequisites in task headers. **Do not accept the extent of this at face value** — per §111 rule 6 the same self-report was measured false on 2026-08-12. Re-measure with a build task when Phase 2 opens, and adjust speed in whichever direction the evidence points |
+| 15 | **Prior ML study has decayed.** Intern reports: *"I almost forgot everything I studied before, I need to review and study over again for a lot of things."* Invalidates the roadmap's Phase 2 premise, which assumed the ML Specialization content survived as recognition and needed only to be built | 2026-08-15, intern's own account | **High** | Open | Roadmap Phase 2 re-scoped from *rebuild what you know* to *learn it properly by building it*. **Method does not change** — `CLAUDE.md` §4.2 and §4.3 already forbid re-watching lectures. Only pacing changes: smaller slices, no assumed prerequisites in task headers. **Do not accept the extent of this at face value** — per `CLAUDE.md` §3.2 the same self-report was measured false on 2026-08-12. Re-measure with a build task when Phase 2 opens, and adjust speed in whichever direction the evidence points |
 | 16 | SQL — self-reported as *"a little bit"*. No evidence either way | 2026-08-15, intern's own account | Low | Open | Do not plan around it. Probe with a small query task when Phase 1 reaches SQL |
 | 4 | Variable model is C/C++ flavoured ("pointer to memory") rather than Python's name-binding model | 2026-08-12, floor check Q2 | Low for now | Open | Address when aliasing or mutable-default bugs first appear |
 | 5 | Mathematical notation is sloppy — wrote `4 + 8 + 6 = 18 / 3 = 6`, a chain asserting `18 = 6` | 2026-08-12, floor check Q8 | Low | Open | Correct through technical writing in submissions |
@@ -293,7 +300,7 @@ Chronological record of status changes. Earlier findings are never overwritten.
 | 2026-08-12 | *(all)* | Self-report recorded as claim, not finding | Intern reported zero prior programming experience; original six-part diagnostic withdrawn and replaced with a guided first-programs task plus a short floor check |
 | 2026-08-12 | Environment | Toolchain verified directly | Python 3.14.6, pip, git, numpy, pandas, sklearn present; matplotlib missing |
 | 2026-08-12 | *(all)* | **Self-report disproved.** Level revised from "beginner" to "theory-heavy, implementation-absent" | Floor check submitted. Six of six checkable answers correct, including string concatenation; most of the DeepLearning.AI ML Specialization previously completed |
-| 2026-08-12 | *(all)* | Statuses held at `Unassessed` despite the above | Floor check measures recognition, not production. Per §59, only implementations move a status. |
+| 2026-08-12 | *(all)* | Statuses held at `Unassessed` despite the above | Floor check measures recognition, not production. Per `CLAUDE.md` §3.1, only implementations move a status. |
 | 2026-08-12 | Gaps 1–6 | Six gaps opened | Derived from floor check evidence and the review in `tasks/AI-000-baseline-assessment/REVIEW.md` |
 | 2026-08-14 | *(Programming Foundations)* | **First statuses moved off `Unassessed`.** Python syntax → `Applied`; Functions → `Applied`; Control flow, File handling → `Practiced`; Exceptions, Modules, Debugging, Command line → `Introduced` | `AI-001` submitted. First production evidence in the file. Statuses set from execution results, not from reading the code |
 | 2026-08-14 | Statistics | `Unassessed` → `Practiced` | Mean, median, min, max, sum implemented by hand and verified correct on odd, even, even-unsorted and single-element inputs |
@@ -301,7 +308,7 @@ Chronological record of status changes. Earlier findings are never overwritten.
 | 2026-08-14 | Testing | `Unassessed` → **`Not Started`** | A positive finding, not an absence of data. Tests were an explicit acceptance criterion and none were written |
 | 2026-08-14 | Gap 1 | **Resolved** | Implementation ability measured and confirmed real. The largest open question in the file is closed |
 | 2026-08-14 | Gaps 7–11 | Five gaps opened | All are engineering discipline rather than Python knowledge. Gap 7 — shipping unrun code — is the highest priority item in this file |
-| 2026-08-14 | *(overall)* | Diagnosis revised: **"theory-heavy, implementation-absent" → "can implement; lacks engineering discipline"** | `AI-001` review. The §111 finding that recognition overestimates and self-report underestimates held again — a third data point, now from production rather than recognition |
+| 2026-08-14 | *(overall)* | Diagnosis revised: **"theory-heavy, implementation-absent" → "can implement; lacks engineering discipline"** | `AI-001` review. The §3.2 finding that recognition overestimates and self-report underestimates held again — a third data point, now from production rather than recognition |
 | 2026-08-14 | Gap 7 | **Withdrawn hours after being opened.** Diagnosis corrected from *"ships without running"* to *"ran it, misread the output"* | The intern stated he had tested it and believed the traceback was normal. The code supports him — the message inside `raise` is what someone writes when they think that is how you report a problem. **Manager error: a habit was inferred from an artifact without asking, and the artifact had a second explanation.** Same error class as the 2026-08-12 downgrade on self-report. Recorded twice now |
 | 2026-08-14 | Gaps 8, 9 | Reclassified from technical detail to **root cause**, on the intern's own account | Gap 8 absorbs the withdrawn Gap 7 and is now Critical. Gap 9 confirmed as a never-encountered concept rather than a skipped step, which changes it from a correction into a teaching task |
 | 2026-08-15 | Testing | **`Not Started` → `Practiced`** | `AI-001` accepted. `test_stats.py`, 4 passing checks, own `check()` harness, concept explained correctly in his own words. Went from "I know nothing about testing" to a working suite inside one session |
@@ -312,3 +319,6 @@ Chronological record of status changes. Earlier findings are never overwritten.
 | 2026-08-15 | Gaps 8, 9, 12 | **Resolved** | `AI-001` accepted, all nine criteria verified by execution |
 | 2026-08-15 | Gaps 12–14 | Three gaps opened, two resolved same day | Gap 12 was found by the intern's own test rather than by review — the first time a test caught something a human read past |
 | 2026-08-15 | *(overall)* | **`AI-001` ACCEPTED.** Diagnosis now: *can implement, can test, can debug; needs to close the loop before submitting* | Three rework rounds, all criteria met. The remaining weakness is process — reading the criteria back against the code — not capability |
+| 2026-09-09 | Git fundamentals | `Unassessed` → **`Practiced`** | Assessed from Git history for the first time, during the `CLAUDE.md` refactor. Five commits exist and are pushed; the ledger had still said *nothing committed yet*, which was false from 2026-08-14 onward. Recorded late — manager failure, not his |
+| 2026-09-09 | GitHub workflow | `Unassessed` → **`Introduced`** | Same assessment. `origin/main` is level with local `main`, so the work is genuinely published |
+| 2026-09-09 | Giving and taking review | Evidence added; status stays `Practiced` | Second unprompted instance, and a stronger one — proposed splitting `TASK.md` into a specification plus a separate `LESSON.md`, with a correct reason. Accepted and made the standard for all future tasks. Status held rather than raised: two instances is not yet reliability across variations (§3.3), and both were about process rather than code |

@@ -15,7 +15,20 @@ evidence and the review recorded an `ACCEPTED` outcome.
 
 | ID | Title | Type | Priority | Status | Assigned | Due | Skill area |
 |---|---|---|---|---|---|---|---|
-| — | *No active task. AI-002 to be assigned.* | — | — | — | — | — | — |
+| [AI-002](tasks/AI-002-csv-report/TASK.md) | Read a real CSV data file and report on it | Implementation | High | **TODO** | 2026-09-09 | 2026-09-10 | File handling, CSV parsing, error handling, tests-first, commit hygiene |
+
+**AI-002 in one line.** Same technical level as AI-001, more independence: read a supplied
+messy CSV, handle five kinds of bad row, and write the tests *before* the code — with the
+commit order as the proof.
+
+Scoped at 5 hours across 2 days. AI-001 was scoped at 3.5 and took 8.5; that was a manager
+scoping error, so this estimate is deliberately larger and is a target, not a limit.
+
+**Document convention changed here, on the intern's proposal.** Teaching and assignment are
+now separate files: `LESSON.md` teaches, `TASK.md` specifies. Applies to every task from
+`AI-002` onward; earlier task folders are left as they are. Shapes and rules in
+[docs/TASK_SYSTEM.md](docs/TASK_SYSTEM.md) §1–§2, folder layout in
+[docs/REPOSITORY_STRUCTURE.md](docs/REPOSITORY_STRUCTURE.md).
 
 ---
 
@@ -43,7 +56,7 @@ Blocks A, C and D of version 2 were cancelled and replaced by `AI-001`. The floo
 itself was accepted.
 
 **Manager error, recorded:** the level was revised downward on self-report alone, before
-evidence. The corrective rule is in `CLAUDE.md` §111 — for this intern, conceptual
+evidence. The corrective rule is in `CLAUDE.md` §3.2 — for this intern, conceptual
 questions overestimate ability, self-report underestimates it, and only implementations
 settle it.
 
@@ -105,14 +118,22 @@ establishes which prerequisites are actually in place.*
 
 ## Next planned step
 
-1. **Commit AI-001.** Nothing is committed yet — this is the first real code in the
-   repository and Git is part of the training. Suggested message and split given to the
-   intern 2026-08-15.
-2. **Assign AI-002** — reading a real data file, `try`/`except` around file access, and
-   tests written *before* the code rather than after. Difficulty Level 2→3: the
-   requirement is stated, the approach is his.
-3. **Commit `roadmap/ROADMAP.md` to real phases.** The prerequisite question that was
-   blocking it is now answered.
+1. ~~**Commit AI-001.**~~ **Done.** Committed and pushed on 2026-08-14 and 2026-08-15
+   (`8868d51`, `a6e3d8c`), following the split suggested on 2026-08-15. Five commits now
+   exist on `main`, all pushed to `origin`. Assessed 2026-09-09 — see the Git rows in
+   `Learning_Progress.md`.
+2. ~~**Assign AI-002.**~~ **Done 2026-09-09.** Assigned as
+   [AI-002 — Read a real CSV data file and report on it](tasks/AI-002-csv-report/TASK.md).
+   Supplied data (`orders.csv`) placed in the task folder and its expected answers verified
+   by execution before assignment.
+3. ~~**Commit `roadmap/ROADMAP.md` to real phases.**~~ **Done 2026-09-09.** Status moved
+   from PROVISIONAL to COMMITTED, Phase 0 sliced into named tasks, current position
+   recorded. See [roadmap/ROADMAP.md](roadmap/ROADMAP.md).
+4. **Review AI-002 when submitted.** Verify by running, per Lesson L7. The one thing to
+   watch: criterion 1 is checked with `git log --name-only`, not by reading the files.
+5. **Decide difficulty after AI-002.** The week 01 decision was *maintain difficulty,
+   increase independence*. If AI-002 comes back accepted in one round, difficulty rises to
+   Level 3 for AI-003.
 
 The roadmap stayed provisional until something had been built, and that was correct. The
 plan was rewritten twice on non-implementation evidence and both times the evidence was
@@ -124,4 +145,16 @@ program before shipping it, checking answers rather than eyeballing them, and re
 requirement given rather than the one imagined. AI-002 targets that layer, using new
 material (files, real data) only as the vehicle.
 
-**Weekly report** is due after 2026-08-18 — the first five-day cycle is not complete yet.
+**Activity gap, 2026-08-16 → 2026-09-08.** Three weeks with no commits, no submissions and
+no assigned task. Recorded as fact, not as a diagnosis — the cause has been asked for in
+`AI-002` and nothing is assumed until the intern answers (Lesson L1). Part of it is a
+manager failure: no task was assigned during that window and the week 01 report was three
+weeks late. Relevant because two prior abandonments are on record (Gap 2), so this is
+watched rather than ignored. Weeks 02, 03 and 04 have no reports and, per `CLAUDE.md` §12,
+stay missing rather than being reconstructed.
+
+**Weekly reports.** The manager report for week 01 was written on 2026-09-09
+([Reports/Weekly_Reports/Manager/week-01.md](Reports/Weekly_Reports/Manager/week-01.md)) —
+three weeks late, which is a manager failure and is recorded as such inside it. The intern
+report for week 01 is **still the unfilled template**. Per `CLAUDE.md` §12 it stays missing
+until the intern writes it; Claude never fills it in.

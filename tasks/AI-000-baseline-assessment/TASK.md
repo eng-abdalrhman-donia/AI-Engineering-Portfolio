@@ -8,7 +8,7 @@
 | **Priority** | High |
 | **Estimated time** | 4 hours |
 | **Difficulty** | Level 1 — Guided |
-| **Status** | IN PROGRESS |
+| **Status** | DONE — PARTIALLY ACCEPTED (floor check accepted; remaining blocks cancelled by manager decision) |
 | **Assigned** | 2026-08-12 |
 | **Skill area** | Python fundamentals, command line, environment |
 

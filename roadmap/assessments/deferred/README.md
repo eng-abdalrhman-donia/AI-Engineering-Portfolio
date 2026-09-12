@@ -44,7 +44,7 @@ meaningless, because the difficulty would have moved along with the ability.
 **`buggy_grades.py` is not easy to replace.** It contains four defects of different kinds,
 it runs without crashing, and its four reported symptoms each map to a real planted cause —
 including one crash that genuinely cannot be reproduced from the sample data and must be
-found by reasoning. Debugging is a core skill under Section 65 and there is no other
+found by reasoning. Debugging is a core skill under `CLAUDE.md` §10.1 and there is no other
 debugging material in this repository.
 
 The cost of keeping it is four unopened files. The cost of deleting it is losing a
