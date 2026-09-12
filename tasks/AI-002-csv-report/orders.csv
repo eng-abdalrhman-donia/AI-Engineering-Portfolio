@@ -1,0 +1,15 @@
+order_id,customer,item,quantity,price
+1001,Amina Yusuf,Notebook,3,4.50
+1002,Ben Carter,"Desk lamp, small",1,22.00
+1003,Chen Wei,Stapler,2,7.25
+1004,Dara Okoye,Pen pack,5,
+1005,Elif Demir,Monitor stand,1,35.99
+1006,Farid Hassan,Mouse,2,N/A
+1007,Grace Lin,Keyboard,1,45.00
+1008,Hugo Martins,"Cable, USB-C",4,9.99
+1009,Ines Rossi,Headset,1,68.50
+1010,Jonas Weber,Desk mat,2,
+1011,Kavya Nair,Webcam,1,52.75
+1012,Liam Byrne,Chair
+1013,Mira Haddad,Footrest,1,  18.25
+1014,Noah Silva,Lamp shade,1,-12.00
